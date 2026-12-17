@@ -6,9 +6,10 @@
     --colour-4: #47493b;
     --colour-5: #455d5d;
     --background-colour: #65625b;
+    --sun-bg: #cddbdb;
 
     --surface:#fff;
-    --ink:#1E2B29;
+    --ink:#152220;
     --mute:#519c8e;
     --line:#D2DCD8;
     --accent:#2e406b;
@@ -26,7 +27,19 @@
     box-sizing:border-box;
     padding-top:env(safe-area-inset-top,0px);
     padding-bottom:env(safe-area-inset-bottom,0px);
-    color-scheme:light
+    color-scheme:light;
+    /* mountain colours: change these to restyle */
+    --m-far:        #95adad;
+    --m-far-shade:  #2c3c3d;
+    --m-dark:       #416365;
+    --m-mid:        #608284;
+    --m-light:      #97b3b2;
+    --m-snow:       #f4f8ff;
+    --m-snow-shade: #c3cfe6;
+
+
+
+
 }
 :root[data-theme="dark"]{
     --bg:#0F1717;
@@ -96,22 +109,7 @@ main {
     top: -240px;
 }
 
-/* BLUR EFFECT - Not using */
 
-/* .hero-image::after {
-    content: "";
-    position: absolute;
-    inset: 80% 0 0;
-    backdrop-filter: blur(60px);
-    -webkit-backdrop-filter: blur(60px);
-
-    mask-image: radial-gradient(
-    ellipse at 50% 100%,
-    black 10%,
-    transparent 75%
-    );
-
-} */
 
 /* GREETING */
 .greeting {
@@ -131,15 +129,97 @@ main {
     border-radius: 0.7rem;
 }
 
-/* SUN ANIMATION */
-.animation {
-    margin-top: 2rem;
+/* SUNSHINE SECTION */
+
+#sunshine {
+    background-color: rgb(from var(--bg) r g b / 0.9);
+    max-width: var(--content-width);
+    margin: 0 0;
+    padding: 0.5rem 0 1.5rem 0;
+    text-align: center;
+    border-radius: 1.0em;
+
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.08), /* subtle top-edge catchlight */
+        0 12px 28px -4px rgba(0, 0, 0, 0.55),     /* deep ambient shadow */
+        0 4px 10px -2px rgba(0, 0, 0, 0.4);       /* crisp edge grounding */
+}
+
+/* Sun Stage */
+svg { 
+    width: 100%; 
+    height: auto;
+    display: block; 
+}
+
+.mountains .m-far        { fill: var(--m-far); }
+.mountains .m-far-shade  { fill: var(--m-far-shade); }
+.mountains .m-dark       { fill: var(--m-dark); }
+.mountains .m-mid        { fill: var(--m-mid); }
+.mountains .m-light      { fill: var(--m-light); }
+.mountains .m-snow       { fill: var(--m-snow); }
+.mountains .m-snow-shade { fill: var(--m-snow-shade); }
+
+
+/* Label and Buttons */
+
+.sun-label {
+    min-height: 1.4em; 
+    margin: 6px 0 12px; 
+    opacity: .75; 
+    font-style: italic;
+    color: var(--ink);
+    font-size: 1.2rem;
+}
+
+.btns { 
+    display: flex; 
+    gap: 10px; 
+    justify-content: center;
+}
+#sunshine button {
+    background-color: var(--m-light);
+    color: var(--ink);
+    opacity: .75; 
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.08), /* subtle top-edge catchlight */
+        0 12px 28px -4px rgba(0, 0, 0, 0.55),     /* deep ambient shadow */
+        0 4px 10px -2px rgba(0, 0, 0, 0.4);       /* crisp edge grounding */
+
+    font: inherit; 
+    cursor: pointer;
+    padding: 10px 22px; border-radius: 999px;
+    background: rgba(255,255,255,.45); border: 1px solid rgba(255,255,255,.7);
+        font-size: 1.0rem;
 }
 
 
 
+/* Buttons General */
+button.primary { background: var(--accent); border-color: transparent; color: #fff; }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* MEDIA */
 
 @media (min-width: 600px) {
     .hero-image {
@@ -148,6 +228,10 @@ main {
     .hero-image img {
         object-fit: cover;
             top: -400px;
+    }
+
+    #sunshine {
+        margin: 2rem 0;
     }
 
 }

@@ -31,7 +31,52 @@
     </div>
 
 
+    <div id="sunshine">
+        <div class="sun-stage">
+            <div class="sun">
+                <svg viewBox="0 0 400 260" role="img" aria-label="A sun rising behind a mountain">
+                    <!-- rings: drawn outermost first so inner ones sit on top -->
+                    <circle id="ring4" class="ring" cx="200" cy="170" r="150" fill="var(--ring4)" fill-opacity="0.35"/>
+                    <circle id="ring3" class="ring" cx="200" cy="170" r="122" fill="var(--ring3)" fill-opacity="0.45"/>
+                    <circle id="ring2" class="ring" cx="200" cy="170" r="94"  fill="var(--ring2)" fill-opacity="0.55"/>
+                    <circle id="ring1" class="ring" cx="200" cy="170" r="66"  fill="var(--ring1)" fill-opacity="0.7"/>
+                    <circle cx="200" cy="170" r="42" fill="var(--sun)"/>
 
+                    <!-- mountains (replaces the <image>) -->
+                    <g class="mountains">
+                        <!-- back range -->
+                        <polygon class="m-far" points="0,260 0,175 45,145 100,185 140,150 200,208 265,152 310,185 355,140 400,170 400,260"/>
+                        <polygon class="m-far-shade" points="45,145 100,185 70,185 55,200"/>
+                        <polygon class="m-far-shade" points="140,150 170,180 150,195 135,175"/>
+                        <polygon class="m-far-shade" points="265,152 310,185 285,190 270,175"/>
+                        <polygon class="m-far-shade" points="355,140 400,170 400,200 370,185"/>
+
+                        <!-- front range: dark base, then lit facets on top -->
+                        <polygon class="m-dark" points="0,260 0,190 40,150 75,115 105,150 125,140 160,185 200,215 240,185 275,145 295,155 325,120 365,160 400,185 400,260"/>
+                        <polygon class="m-light" points="75,115 40,150 0,190 0,260 60,260 72,200 82,160"/>
+                        <polygon class="m-mid"   points="125,140 105,150 98,175 120,190 128,165"/>
+                        <polygon class="m-light" points="325,120 295,155 275,145 250,175 290,200 318,165 322,150"/>
+                        <polygon class="m-mid"   points="365,160 345,175 355,200 400,215 400,185"/>
+
+                        <!-- snow caps -->
+                        <polygon class="m-snow"       points="75,115 57,133 67,130 74,141 83,131 95,138"/>
+                        <polygon class="m-snow-shade" points="75,115 74,141 83,131 95,138"/>
+                        <polygon class="m-snow"       points="325,120 307,141 316,136 325,148 334,136 343,138"/>
+                        <polygon class="m-snow-shade" points="325,120 325,148 334,136 343,138"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+        <div class="sun-label">
+            <p id="instruction" aria-live="polite">Ready when you are</p>
+        </div>
+
+        <div class="btns">
+            <button  id="start">Start</button>
+            <br>
+            <button id="stop" disabled>Stop</button>
+        </div>
+    </div>
 
 
 
