@@ -1,4 +1,269 @@
 :root{
-    --bg:#0D4954;
+    --bg:#f9ffda;
+    --colour-1: #3b382f;
+    --colour-2: #73725e;
+    --colour-3: #59564d;
+    --colour-4: #47493b;
+    --colour-5: #455d5d;
+    --background-colour: #65625b;
+
+    --surface:#fff;
+    --ink:#1E2B29;
+    --mute:#519c8e;
+    --line:#D2DCD8;
+    --accent:#2e406b;
+    --accent-tab: #344648;
+    --accent-ink:#fff;
+    --glow:#E3A857;
+    --sun: #f7d65a;
+    --ring1: #f9c94d;
+    --ring2: #f8a94a;
+    --ring3: #f2815a;
+    --ring4: #e6637a;
+    --content-width: 34rem;
+    --hero-h: 440px;        /* image height NEW*/
+    --fade: 55%;            /* how much of the image's lower part fades into --bg NEW*/
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+    color-scheme:light
+}
+:root[data-theme="dark"]{
+    --bg:#0F1717;
+    --surface:#172221;
+    --ink:#E6EFEC;
+    --mute:#9AADA9;
+    --line:#2A3A38;
+    --accent:#6FBDB5;
+    --accent-ink:#0F1717;
+    color-scheme:dark
+}
+*, *::before, *::after{
+    box-sizing:inherit
 }
 
+body {
+    padding: 0;
+    margin: 0.2rem;
+}
+
+main {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 0 1.1rem 7rem;
+
+    background:
+        radial-gradient(ellipse at 20% 30%, var(--colour-1), transparent 60%),
+        radial-gradient(ellipse at 80% 20%, var(--colour-2), transparent 55%),
+        radial-gradient(ellipse at 60% 80%, var(--colour-3), transparent 60%),
+        radial-gradient(ellipse at 15% 85%, var(--colour-4), transparent 55%),
+        radial-gradient(ellipse at 90% 90%, var(--colour-5), transparent 60%),
+        var(--background-colour);
+
+    filter: none;
+}
+
+
+/* IMAGE */
+.hero {
+    position: relative;
+    margin: 0 -1.1rem;
+}
+
+.hero-image {
+    height: 16rem;
+    overflow: hidden;
+    position: relative;    /* NEW */
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        black 65%,
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        to bottom,
+        black 65%,
+        transparent 100%
+    );
+
+}
+
+.hero-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    position: relative;
+    top: -240px;
+}
+
+/* BLUR EFFECT - Not using */
+
+/* .hero-image::after {
+    content: "";
+    position: absolute;
+    inset: 80% 0 0;
+    backdrop-filter: blur(60px);
+    -webkit-backdrop-filter: blur(60px);
+
+    mask-image: radial-gradient(
+    ellipse at 50% 100%,
+    black 10%,
+    transparent 75%
+    );
+
+} */
+
+/* GREETING */
+.greeting {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1;
+
+    display: inline-block;
+    width: fit-content;
+    padding: 0.6rem 1rem;
+
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+
+    border-radius: 0.7rem;
+}
+
+/* SUN ANIMATION */
+.animation {
+    margin-top: 2rem;
+}
+
+
+
+
+
+
+@media (min-width: 600px) {
+    .hero-image {
+            height: 25rem;
+    }
+    .hero-image img {
+        object-fit: cover;
+            top: -400px;
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* NAVIGATION BAR */
+nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+
+    padding: .5rem .5rem
+        calc(.5rem + env(safe-area-inset-bottom, 0px));
+
+    z-index: 100;
+    max-width: var(--content-width);
+    margin:0 auto;
+        
+}
+
+nav button {
+    flex:1;
+    background:none;
+    border:0;
+    border-bottom:3px solid transparent;
+    color:var(--mute);
+    font:600 1rem inherit;
+    font-family:inherit;
+    padding:.8rem .2rem;
+    min-height:48px;
+    cursor:pointer
+}
+
+nav button[aria-selected="true"] {
+    color:var(--accent-tab);
+    border-bottom-color: transparent;
+}
+
+.nav-icon {
+    font-size: 1.4rem;
+    line-height: 1;
+}
