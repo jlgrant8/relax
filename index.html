@@ -1,156 +1,423 @@
 <!doctype html>
 <html lang="en">
-<head>
+  <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Relax</title>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
-    
-<main>
+    <link rel="stylesheet" href="styles_tabs.css">
 
+    <!--Fonts-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400&family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,100;1,9..144,300..600,100&display=swap" rel="stylesheet">
+  </head>
 
+  <body>
+    <main>
+      <section id="today" hidden>
+        <div class="hero">
+          <div class="greeting">
+            <h1>Good Evening</h1>
+            <h3 class="mute" id="date">Saturday - December 15 2026</h3>
+          </div>
 
-
-
-
-    <div class="hero">
-    <div class="hero-image">
-        <img src="images/church.jpg" alt="">
-    </div>
-        <div class="greeting">
-            Good Morning!
+          <div class="hero-image">
+            <img src="images/church.jpg" alt="">
+          </div>
         </div>
 
-    </div>
+        <div class="animation">
+            <!-- Sun animation -->
+        </div>
 
-    <div class="animation">
-        <!-- Sun animation -->
-    </div>
-
-
-    <div id="sunshine">
-        <div class="sun-stage">
+        <div id="sunshine">
+          <div class="sun-stage">
             <div class="sun">
-                <svg viewBox="0 0 400 260" role="img" aria-label="A sun rising behind a mountain">
-                    <!-- rings: drawn outermost first so inner ones sit on top -->
-                    <circle id="ring4" class="ring" cx="200" cy="170" r="150" fill="var(--ring4)" fill-opacity="0.35"/>
-                    <circle id="ring3" class="ring" cx="200" cy="170" r="122" fill="var(--ring3)" fill-opacity="0.45"/>
-                    <circle id="ring2" class="ring" cx="200" cy="170" r="94"  fill="var(--ring2)" fill-opacity="0.55"/>
-                    <circle id="ring1" class="ring" cx="200" cy="170" r="66"  fill="var(--ring1)" fill-opacity="0.7"/>
-                    <circle cx="200" cy="170" r="42" fill="var(--sun)"/>
+              <svg viewBox="0 0 400 260" role="img" aria-label="A sun rising behind a mountain">
+                <!-- Sun rings -->
+                <circle id="ring4" class="ring" cx="200" cy="170" r="150" fill="var(--ring4)" fill-opacity="0.35"/>
+                <circle id="ring3" class="ring" cx="200" cy="170" r="122" fill="var(--ring3)" fill-opacity="0.45"/>
+                <circle id="ring2" class="ring" cx="200" cy="170" r="94"  fill="var(--ring2)" fill-opacity="0.55"/>
+                <circle id="ring1" class="ring" cx="200" cy="170" r="66"  fill="var(--ring1)" fill-opacity="0.7"/>
+                <circle cx="200" cy="170" r="42" fill="var(--sun)"/>
 
-                    <!-- mountains (replaces the <image>) -->
-                    <g class="mountains">
-                        <!-- back range -->
-                        <polygon class="m-far" points="0,260 0,175 45,145 100,185 140,150 200,208 265,152 310,185 355,140 400,170 400,260"/>
-                        <polygon class="m-far-shade" points="45,145 100,185 70,185 55,200"/>
-                        <polygon class="m-far-shade" points="140,150 170,180 150,195 135,175"/>
-                        <polygon class="m-far-shade" points="265,152 310,185 285,190 270,175"/>
-                        <polygon class="m-far-shade" points="355,140 400,170 400,200 370,185"/>
+                <!-- Montains -->
+                <g class="mountains">
+                  <!-- Back range -->
+                  <polygon class="m-far" points="0,260 0,175 45,145 100,185 140,150 200,208 265,152 310,185 355,140 400,170 400,260"/>
+                  <polygon class="m-far-shade" points="45,145 100,185 70,185 55,200"/>
+                  <polygon class="m-far-shade" points="140,150 170,180 150,195 135,175"/>
+                  <polygon class="m-far-shade" points="265,152 310,185 285,190 270,175"/>
+                  <polygon class="m-far-shade" points="355,140 400,170 400,200 370,185"/>
 
-                        <!-- front range: dark base, then lit facets on top -->
-                        <polygon class="m-dark" points="0,260 0,190 40,150 75,115 105,150 125,140 160,185 200,215 240,185 275,145 295,155 325,120 365,160 400,185 400,260"/>
-                        <polygon class="m-light" points="75,115 40,150 0,190 0,260 60,260 72,200 82,160"/>
-                        <polygon class="m-mid"   points="125,140 105,150 98,175 120,190 128,165"/>
-                        <polygon class="m-light" points="325,120 295,155 275,145 250,175 290,200 318,165 322,150"/>
-                        <polygon class="m-mid"   points="365,160 345,175 355,200 400,215 400,185"/>
+                  <!-- Front range: dark base, then lit facets on top -->
+                  <polygon class="m-dark" points="0,260 0,190 40,150 75,115 105,150 125,140 160,185 200,215 240,185 275,145 295,155 325,120 365,160 400,185 400,260"/>
+                  <polygon class="m-light" points="75,115 40,150 0,190 0,260 60,260 72,200 82,160"/>
+                  <polygon class="m-mid"   points="125,140 105,150 98,175 120,190 128,165"/>
+                  <polygon class="m-light" points="325,120 295,155 275,145 250,175 290,200 318,165 322,150"/>
+                  <polygon class="m-mid"   points="365,160 345,175 355,200 400,215 400,185"/>
 
-                        <!-- snow caps -->
-                        <polygon class="m-snow"       points="75,115 57,133 67,130 74,141 83,131 95,138"/>
-                        <polygon class="m-snow-shade" points="75,115 74,141 83,131 95,138"/>
-                        <polygon class="m-snow"       points="325,120 307,141 316,136 325,148 334,136 343,138"/>
-                        <polygon class="m-snow-shade" points="325,120 325,148 334,136 343,138"/>
-                    </g>
-                </svg>
+                  <!-- Snow caps -->
+                  <polygon class="m-snow"       points="75,115 57,133 67,130 74,141 83,131 95,138"/>
+                  <polygon class="m-snow-shade" points="75,115 74,141 83,131 95,138"/>
+                  <polygon class="m-snow"       points="325,120 307,141 316,136 325,148 334,136 343,138"/>
+                  <polygon class="m-snow-shade" points="325,120 325,148 334,136 343,138"/>
+                </g>
+              </svg>
             </div>
-        </div>
-        <div class="sun-label">
-            <p id="instruction" aria-live="polite">Ready when you are</p>
-        </div>
+          </div>
 
-        <div class="btns">
+          <div class="sun-label">
+            <p id="instruction" aria-live="polite">Ready when you are</p>
+          </div>
+
+          <div class="btns">
             <button  id="start">Start</button>
             <br>
             <button id="stop" disabled>Stop</button>
+          </div>
         </div>
-    </div>
 
+        <h2>Today's Tasks:</h2>
 
+        <div id="list-am">
+          <label class="item">
+            <input type="checkbox">
+            <span>
+              <b>Go outside for daylight</b>
+              <small>15–20 minutes within an hour of waking. Cloud still counts.</small>
+            </span>
+          </label>
 
+          <label class="item">
+            <input type="checkbox">
+            <span>
+              <b>Breathe for 5 minutes</b>
+              <small>Ticks itself when you finish a session.</small>
+            </span>
+          </label>
 
-
-
-
-
-
-
-
-
-
-
-
-<!-- Navigation Bar -->
-<nav role="tablist" aria-label="Sections">
-    <button role="tab" aria-selected="true" data-tab="today">
-        <img
-            src="icons/sun-horizon-fill.svg"
-            data-day-active="icons/sun-horizon-fill.svg"
-            data-day-inactive="icons/sun-horizon.svg"
-            data-night-active="icons/moon-stars-fill.svg"
-            data-night-inactive="icons/moon-stars.svg"
-            alt=""
-            class="nav-icon"
-        >
+          <label class="item">
+            <input type="checkbox">
+            <span>
+              <b>Eat breakfast with some carbohydrate</b>
+              <small>Your body reads under-eating as stress.</small>
+            </span>
+          </label>
+        </div>
 
         <br>
-        <span>Today</span>
-    </button>
-    <button role="tab" aria-selected="false" data-tab="breathe">
-        <img
-            src="icons/compass-rose.svg"
-            data-active-icon="icons/compass-rose-fill.svg"
-            data-inactive-icon="icons/compass-rose.svg"
-            alt=""
-            class="nav-icon"
-        >
+        <hr>
         <br>
-        <span>Discover</span>    
-    </button>
-    <button role="tab" aria-selected="false" data-tab="relax">
-        <img
-            src="icons/flower-lotus.svg"
-            data-active-icon="icons/flower-lotus-fill.svg"
-            data-inactive-icon="icons/flower-lotus.svg"
-            alt=""
-            class="nav-icon"
-        >
+
+        <div id="list-pm">
+          <label class="item">
+            <input type="checkbox">
+            <span>
+              <b>Dim the lights and screens</b>
+              <small>Warm light only after sunset.</small>
+            </span>
+          </label>
+
+          <label class="item">
+            <input type="checkbox">
+            <span>
+              <b>Warm bath or shower</b>
+              <small>1–2 hours before bed.</small>
+            </span>
+          </label>
+
+          <label class="item">
+            <input type="checkbox">
+            <span>
+              <b>Slow music or muscle relaxation</b>
+              <small>Use the Relax tab.</small>
+            </span>
+          </label>
+
+          <label class="item">
+            <input type="checkbox">
+            <span>
+              <b>Aim for your usual bedtime window</b>
+              <small>Regular beats perfect.</small>
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <section id="daily-discovery" aria-labelledby="dd-heading" >
+        <div class="dd-hero">
+          <svg viewBox="0 0 360 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="dd-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f6d9b4"/>
+                <stop offset="1" stop-color="#f7e8d2"/>
+              </linearGradient>
+
+              <radialGradient id="dd-glow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#fff3dc" stop-opacity=".9"/>
+                <stop offset="1" stop-color="#fff3dc" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <rect width="360" height="270" fill="url(#dd-sky)"/>
+
+            <!-- Clock -->
+            <circle cx="262" cy="128" r="92" fill="url(#dd-glow)"/>
+            <circle cx="262" cy="128" r="46" fill="#fbecd0"/>
+            <circle cx="262" cy="128" r="46" fill="none" stroke="#e3b27c" stroke-width="1.5" opacity=".7"/>
+            
+            <g stroke="#c98f62" stroke-linecap="round" opacity=".75">
+              <path d="M262 88v6M262 162v6M222 128h6M296 128h6" stroke-width="2"/>
+              <path d="M282 93l-3 5M242 93l3 5M282 163l-3-5M242 163l3-5M297 108l-5 3M227 108l5 3M297 148l-5-3M227 148l5-3" stroke-width="1.2"/>
+            </g>
+
+            <line class="dd-hand" id="dd-hour" x1="262" y1="128" x2="262" y2="108" stroke="#a8694a" stroke-width="3.5" stroke-linecap="round"/>
+            <line class="dd-hand" id="dd-minute" x1="262" y1="128" x2="262" y2="95" stroke="#a8694a" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="262" cy="128" r="3.5" fill="#a8694a"/>
+
+            <!-- Stratigraphy -->
+            <path d="M0 176 C50 150 100 150 150 168 S260 190 360 160 V270 H0Z" fill="#ecd0ae"/>
+            <path d="M0 200 C60 178 120 182 180 196 S300 214 360 190 V270 H0Z" fill="#e0b995"/>
+            <path d="M0 224 C70 206 130 212 200 222 S310 238 360 220 V270 H0Z" fill="#cf9b7b"/>
+            <path d="M0 246 C80 232 150 238 220 246 S320 256 360 244 V270 H0Z" fill="#b98270"/>
+          </svg>
+
+          <h2 class="dd-heading" id="dd-heading">Your Daily Discoveries</h2>
+        </div>
         <br>
-        <span>Relax</span>      
 
-    </button>
-    <button role="tab" aria-selected="false" data-tab="settings">
-        <img
-            src="icons/gear-six.svg"
-            data-active-icon="icons/gear-six-fill.svg"
-            data-inactive-icon="icons/gear-six.svg"
-            alt=""
-            class="nav-icon"
-        >
+        <!--History of the day-->
+        <article class="dd-card" aria-live="polite">
+          <p class="dd-status" id="dd-status">Digging up today's discovery…</p>
+
+          <div id="dd-content" hidden>
+            <h3 class="dd-title" id="dd-title"></h3>
+            <ul class="dd-meta" id="dd-meta"></ul>
+
+            <figure class="dd-photo" id="dd-photo" hidden>
+              <img id="dd-img" alt="" loading="lazy">
+            </figure>
+
+            <p class="dd-body" id="dd-body"></p>
+
+            <h4 class="dd-sub">Key details</h4>
+            <ul class="dd-details" id="dd-details"></ul>
+
+            <a class="dd-source" id="dd-source" href="#" target="_blank" rel="noopener" hidden>Read the full record</a>
+          </div>
+        </article>
+        
+        <!--Word of the day-->
+        <article class="dd-card" aria-live="polite" style="margin-top: 24px;">
+          <p class="dd-status" id="dd-w-status">Finding today's word…</p>
+          
+          <div id="dd-w-content" hidden>
+            <h3 class="dd-title" id="dd-w-word"></h3>
+            <ul class="dd-meta" id="dd-w-meta"></ul>
+
+            <p class="dd-body" id="dd-w-def"></p>
+
+            <h4 class="dd-sub">Used in a sentence</h4>
+            <blockquote class="dd-quote" id="dd-w-sentence"></blockquote>
+
+            <ul class="dd-details" id="dd-w-details"></ul>
+          </div>
+        </article>
+
+        <!--Rock of the day-->
+        <article class="dd-card" aria-live="polite" style="margin-top: 24px;">
+          <p class="dd-status" id="dd-r-status">Chipping out today's rock…</p>
+
+          <div id="dd-r-content" hidden>
+            <h3 class="dd-title" id="dd-r-title"></h3>
+            <ul class="dd-meta" id="dd-r-meta"></ul>
+
+            <figure class="dd-photo" id="dd-r-photo" hidden>
+              <img id="dd-r-img" alt="" loading="lazy">
+            </figure>
+
+            <p class="dd-body" id="dd-r-body"></p>
+
+            <h4 class="dd-sub">Key details</h4>
+            <ul class="dd-details" id="dd-r-details"></ul>
+
+            <a class="dd-source" id="dd-r-source" href="#" target="_blank" rel="noopener" hidden>Read more on Wikipedia</a>
+          </div>
+        </article>
+      </section>
+
+      <section id="breathe" aria-labelledby="b-heading" hidden>
+        <div class="b-hero">
+          <svg viewBox="0 0 360 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="dd-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#64766A"/>
+                <stop offset="1" stop-color="#64766A"/>   <!--what is this?-->
+              </linearGradient>
+
+              <radialGradient id="dd-glow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#fff3dc" stop-opacity=".9"/>
+                <stop offset="1" stop-color="#fff3dc" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <rect width="360" height="270" fill="url(#dd-sky)"/>
+
+            <defs>
+              <radialGradient id="rx-glow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#fff3dc" stop-opacity=".9"/>
+                <stop offset="1" stop-color="#fff3dc" stop-opacity="0"/>
+              </radialGradient>
+              <path id="rx-petal" d="M0 0 C-15 -12 -17 -36 0 -54 C17 -36 15 -12 0 0Z"/>
+            </defs>
+
+            <g transform="translate(0 -20)">
+              <!-- Sun behind lotus -->
+              <circle class="rx-breathe" cx="262" cy="128" r="92" fill="url(#rx-glow)"/>
+              <circle cx="262" cy="128" r="46" fill="#ffdd99"/>
+
+              <!-- Lotus -->
+              <g transform="translate(262 172) scale(1.5)" stroke="#fff6ea" stroke-opacity=".55" stroke-width=".8" stroke-linejoin="round">
+                <use href="#rx-petal" transform="rotate(-72) scale(.8)"  fill="#4F6580"/>
+                <use href="#rx-petal" transform="rotate(72) scale(.8)"   fill="#4F6580"/>
+                <use href="#rx-petal" transform="rotate(-46) scale(.92)" fill="#6C819A"/>
+                <use href="#rx-petal" transform="rotate(46) scale(.92)"  fill="#6C819A"/>
+                <use href="#rx-petal" transform="rotate(-22)"            fill="#8FA2B5"/>
+                <use href="#rx-petal" transform="rotate(22)"             fill="#8FA2B5"/>
+                <use href="#rx-petal" transform="scale(1.08)"            fill="#B6C4D1"/>
+              </g>
+            </g>
+
+            <!-- Stratigraphy -->
+            <path d="M0 176 C50 150 100 150 150 168 S260 190 360 160 V270 H0Z" fill="#7D8E95"/>
+            <path d="M0 200 C60 178 120 182 180 196 S300 214 360 190 V270 H0Z" fill="#35445A"/>
+            <path d="M0 224 C70 206 130 212 200 222 S310 238 360 220 V270 H0Z" fill="#252F40"/>
+            <path d="M0 246 C80 232 150 238 220 246 S320 256 360 244 V270 H0Z" fill="#252F40"/>
+          </svg>
+
+          <h2 class="b-heading" id="b-heading">Relaxation Techniques</h2>
+        </div>
         <br>
-        <span>Settings</span>      
 
-    </button>
-</nav>
+        <!-- Breathing timers -->
+        <article class="b-card" aria-live="polite">
+          <div id="breathe-btns">
+            <button class="chip" data-mode="res" aria-pressed="true">Box Breathing</button>
+            <button class="chip" data-mode="res" aria-pressed="false">Sigh Breathing</button>
+          </div>
 
+          <div id="breathe-btns">
+            <button class="chip" data-mode="res" aria-pressed="false" style="width: 5rem;">Sound</button>
+            <button class="chip" data-mode="res" aria-pressed="false" style="width: 5rem;">Timer</button>
+          </div>
+          
+          <section id="sigh"></section>
+          <section id="box-breathe" hidden></section>
+          <section id="sound" hidden></section>
+          <section id="Timer" hidden></section>
+          <hr>
+        </article>
 
-</main>
+        <!-- Other techniques checklist -->
+        <article class="b-card" aria-live="polite" style="margin-top: 24px;">
+          <div id="others">
+            <h3 class="b-title">Other Techniques:</h3>
 
-<!-- Scripts -->
+            <div id="list-pm">
+              <label class="item">
+                <input type="checkbox">
+                <span>
+                  <b>Cold Water</b>
+                  <small>Warm light only after sunset.</small>
+                </span>
+              </label>
 
+              <label class="item">
+                <input type="checkbox">
+                <span>
+                  <b>Warm bath or shower</b>
+                  <small>1–2 hours before bed.</small>
+                </span>
+              </label>
 
+              <label class="item">
+                <input type="checkbox">
+                <span>
+                  <b>Slow music or muscle relaxation</b>
+                  <small>Use the Relax tab.</small>
+                </span>
+              </label>
 
-</body>
+              <label class="item">
+                <input type="checkbox">
+                <span>
+                  <b>Aim for your usual bedtime window</b>
+                  <small>Regular beats perfect.</small>
+                </span>
+              </label>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Navigation bar -->
+      <nav role="tablist" aria-label="Sections">
+          <button role="tab" aria-selected="true" data-tab="today">
+              <img
+                  src="icons/sun-horizon-fill.svg"
+                  data-day-active="icons/sun-horizon-fill.svg"
+                  data-day-inactive="icons/sun-horizon.svg"
+                  data-night-active="icons/moon-stars-fill.svg"
+                  data-night-inactive="icons/moon-stars.svg"
+                  alt=""
+                  class="nav-icon"
+              >
+
+              <br>
+              <span>Today</span>
+          </button>
+          <button role="tab" aria-selected="false" data-tab="breathe">
+              <img
+                  src="icons/compass-rose.svg"
+                  data-active-icon="icons/compass-rose-fill.svg"
+                  data-inactive-icon="icons/compass-rose.svg"
+                  alt=""
+                  class="nav-icon"
+              >
+              <br>
+              <span>Discover</span>    
+          </button>
+          <button role="tab" aria-selected="false" data-tab="relax">
+              <img
+                  src="icons/flower-lotus.svg"
+                  data-active-icon="icons/flower-lotus-fill.svg"
+                  data-inactive-icon="icons/flower-lotus.svg"
+                  alt=""
+                  class="nav-icon"
+              >
+              <br>
+              <span>Relax</span>      
+
+          </button>
+          <button role="tab" aria-selected="false" data-tab="settings">
+              <img
+                  src="icons/gear-six.svg"
+                  data-active-icon="icons/gear-six-fill.svg"
+                  data-inactive-icon="icons/gear-six.svg"
+                  alt=""
+                  class="nav-icon"
+              >
+              <br>
+              <span>Settings</span>      
+
+          </button>
+      </nav>
+    </main>
+
+    <!-- Scripts -->
+    <script src="other-tabs.js"></script>
+
+  </body>
 </html>

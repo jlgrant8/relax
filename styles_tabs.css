@@ -1,0 +1,364 @@
+/* =================================================================
+   Tab 1: Daily Discovery
+   ================================================================= */
+
+#daily-discovery {
+  --dd-dark: #cf9b7b;
+  --dd-med: #e0b995;
+  --dd-light:#ecd0ae;
+  --dd-v-light: #f1dfc9; 
+  --dd-ink: #4a3128;
+  --dd-ink-soft: #7a5f52;
+  --dd-paper: #fffaf2;
+  --dd-tile: #f3e4d0;
+  --dd-tile-ink: #9a6a4f;
+  --dd-star: #d9953f;
+  --dd-nav-space: 20px;
+  --wn: #b98270; 
+  background: var(--dd-v-light);
+  color: var(--dd-ink);
+  font-family: ""Figtree", system-ui, sans-serif";
+  padding-bottom: var(--dd-nav-space);
+  min-height: 100%;
+}
+
+#daily-discovery .dd-quote {
+  margin: 0 0 22px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--dd-tile);
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-variation-settings: "SOFT" 100, "opsz" 36;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--dd-ink);
+}
+
+/* for pronunciation */
+#daily-discovery .dd-phon {
+  text-transform: none;
+  letter-spacing: .02em;
+  font-weight: 500;
+}
+
+#daily-discovery .dd-hero {
+  position: relative;
+  height: 270px;
+  overflow: hidden;
+}
+
+#daily-discovery .dd-hero svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#daily-discovery .dd-heading {
+  position: absolute;
+  left: 24px;
+  top: 44px;
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  font-size: clamp(2rem, 9vw, 2.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: var(--dd-ink);
+  max-width: 9ch;
+}
+
+/* slow clock hands, track time */
+#daily-discovery .dd-hand {
+  transform-origin: 262px 128px; 
+  transition: transform .6s ease;
+}
+
+#daily-discovery .dd-card {
+  position: relative;
+  margin: -34px 12px 0;
+  padding: 28px 24px 24px;
+  background: var(--dd-paper);
+  border-radius: 30px;
+  box-shadow: 0 10px 30px rgba(110, 70, 40, .12);
+}
+
+#daily-discovery .dd-title {
+  margin: 0 0 14px;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  font-variation-settings: "SOFT" 60, "opsz" 72;
+  font-size: 1.9rem;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+#daily-discovery .dd-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--dd-ink-soft);
+}
+
+#daily-discovery .dd-meta svg {
+  width: 14px;
+  height: 14px;
+  margin-right: 5px;
+  vertical-align: -2px;
+  color: var(--dd-star);
+}
+
+#daily-discovery .dd-photo {
+  margin: 0 0 16px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--dd-tile);
+}
+
+#daily-discovery .dd-photo img {
+  display: block;
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+}
+
+#daily-discovery .dd-photo[hidden] { 
+  display: none;
+}
+
+#daily-discovery .dd-body {
+  margin: 0 0 22px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--dd-ink-soft);
+}
+
+#daily-discovery .dd-sub {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+#daily-discovery .dd-details {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+#daily-discovery .dd-details li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+#daily-discovery .dd-details strong {
+  display: block;
+  font-size: .78rem;
+  font-weight: 500;
+  color: var(--dd-ink-soft);
+}
+
+#daily-discovery .dd-details span.dd-val {
+  font-size: .95rem;
+  line-height: 1.35;
+}
+
+#daily-discovery .dd-icon {
+  flex: none;
+  width: 46px; height: 46px;
+  display: grid; place-items: center;
+  border-radius: 14px;
+  background: var(--dd-tile);
+  color: var(--dd-tile-ink);
+}
+
+#daily-discovery .dd-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+#daily-discovery .dd-source {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--dd-ink);
+  color: var(--dd-paper);
+  font-weight: 600;
+  font-size: .92rem;
+  text-decoration: none;
+}
+
+#daily-discovery .dd-source:focus-visible {
+  outline: 3px solid var(--dd-star);
+  outline-offset: 3px;
+}
+
+#daily-discovery .dd-source[hidden] {
+  display: none;
+}
+
+#daily-discovery .dd-status {
+  margin: 0; color:
+  var(--dd-ink-soft);
+}
+
+
+
+/* =================================================================
+   Tab 2: Relax and Breathe
+   ================================================================= */
+
+#breathe {
+  --b-dark: #252F40;
+  --b-med: #35445A;
+  --b-light:#7D8E95;
+  --b-v-light: #ebf3fc; 
+  --b-ink-soft: #7a5f52;
+  --b-paper: #fffaf2;
+  --b-tile: #f3e4d0;
+  --b-tile-ink: #9a6a4f;
+  --b-star: #d9953f;
+  --b-item: #f9ffda;
+  --b-nav-space: 20px;
+  --bg:#f9ffda; /* Background from homepage */
+
+
+  background: var(--b-v-light);
+  color: var(--b-ink);
+  font-family: "Figtree", system-ui, sans-serif;
+  padding-bottom: var(--b-nav-space);
+  min-height: 100%;
+}
+
+#breathe .b-hero {
+  position: relative;
+  height: 270px;
+  overflow: hidden;
+}
+#breathe .b-hero svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#breathe .b-heading {
+  position: absolute;
+  left: 24px;
+  top: 44px;
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  font-size: clamp(2rem, 9vw, 2.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: var(--b-dark);
+  max-width: 9ch;
+}
+
+
+#breathe .b-card {
+  position: relative;
+  margin: -34px auto 0;
+  padding: 18px 24px 24px;
+  background: var(--b-paper);
+  border-radius: 30px;
+  box-shadow: 0 10px 30px rgba(110, 70, 40, .12);
+}
+#breathe .b-title {
+  margin: 0 0 14px;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  font-variation-settings: "SOFT" 60, "opsz" 72;
+  font-size: 1.9rem;
+  line-height: 1.12;
+  text-wrap: balance;
+  color: var(--b-med);
+}
+
+
+#breathe-btns {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+#breathe-btns button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 1.6rem;
+  border-radius: 26px;
+  background: none;
+  border: 1px solid var(--b-med);
+  font: 700 1.05rem inherit;
+  font-family: inherit;
+  cursor: pointer;
+  margin: 0.3rem 0;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 12px 28px -4px rgba(0, 0, 0, 0.55),
+    0 4px 10px -2px rgba(0, 0, 0, 0.4);
+
+}
+
+#breathe-btns button[aria-pressed="true"] {
+  border: 0;
+  background: var(--b-med);
+  color: var(--b-item);
+}
+#breathe #others {
+  padding-top: 1.5rem;
+}
+#breathe .item {
+  background-color: rgb(from var(--b-light) r g b / 0.9);
+  color: var(--b-dark);
+}
+#breathe .item input {
+  accent-color: var(--b-med);
+}
+#breathe .item small{
+  color: var(--b-item);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* MEDIA */
+
+@media (prefers-reduced-motion: reduce) {
+  #daily-discovery .dd-hand { transition: none; }
+}
+@media (min-width: 640px) {
+  #daily-discovery .dd-card { max-width: 560px; margin-left: auto; margin-right: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #breathe .b-hand { transition: none; }
+}
+@media (min-width: 640px) {
+  #breathe .b-card { max-width: 560px; margin-left: auto; margin-right: auto; }
+}
