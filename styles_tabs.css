@@ -1,8 +1,5 @@
-/* =================================================================
-   Tab 1: Daily Discovery
-   ================================================================= */
-
-#daily-discovery {
+:root{
+  /* Daily Discovery */
   --dd-dark: #cf9b7b;
   --dd-med: #e0b995;
   --dd-light:#ecd0ae;
@@ -14,7 +11,32 @@
   --dd-tile-ink: #9a6a4f;
   --dd-star: #d9953f;
   --dd-nav-space: 20px;
-  --wn: #b98270; 
+  --wn: #b98270;
+
+  /* Breathe */
+  --b-dark: #252F40;
+  --b-med: #35445A;
+  --b-light:#7D8E95;
+  --b-v-light: #ebf3fc; 
+  --b-ink-soft: #7a5f52;
+  --b-paper: #fffde2;
+  --b-tile: #f3e4d0;
+  --b-tile-ink: #9a6a4f;
+  --b-star: #d9953f;
+  --b-item: #f9ffda;
+  --b-nav-space: 20px;
+  --bg:#f9ffda; /* Background from homepage */
+  --glow:#E3A857;
+  --accent:#2e406b;
+}
+
+
+/* =================================================================
+   Tab 1: Daily Discovery
+   ================================================================= */
+
+#daily-discovery {
+
   background: var(--dd-v-light);
   color: var(--dd-ink);
   font-family: ""Figtree", system-ui, sans-serif";
@@ -223,20 +245,6 @@
    ================================================================= */
 
 #breathe {
-  --b-dark: #252F40;
-  --b-med: #35445A;
-  --b-light:#7D8E95;
-  --b-v-light: #ebf3fc; 
-  --b-ink-soft: #7a5f52;
-  --b-paper: #fffaf2;
-  --b-tile: #f3e4d0;
-  --b-tile-ink: #9a6a4f;
-  --b-star: #d9953f;
-  --b-item: #f9ffda;
-  --b-nav-space: 20px;
-  --bg:#f9ffda; /* Background from homepage */
-
-
   background: var(--b-v-light);
   color: var(--b-ink);
   font-family: "Figtree", system-ui, sans-serif;
@@ -292,16 +300,16 @@
 }
 
 
-#breathe-btns {
+.breathe-btns {
   display: flex;
   justify-content: center;
   gap: 0.5rem;
 }
-#breathe-btns button {
+.breathe-btns button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 52px;
+  min-height: 42px;
   padding: 0 1.6rem;
   border-radius: 26px;
   background: none;
@@ -317,32 +325,163 @@
 
 }
 
-#breathe-btns button[aria-pressed="true"] {
+.breathe-btns button[aria-pressed="true"] {
   border: 0;
   background: var(--b-med);
   color: var(--b-item);
 }
+
 #breathe #others {
   padding-top: 1.5rem;
 }
+
 #breathe .item {
   background-color: rgb(from var(--b-light) r g b / 0.9);
   color: var(--b-dark);
 }
+
 #breathe .item input {
   accent-color: var(--b-med);
 }
+
 #breathe .item small{
   color: var(--b-item);
 }
 
 
+/* Box Breathing */
+
+#box-breathing {
+  --box-colour: #69BFAF;
+  --circle-colour: #F2A65A;
+  --text-colour: #FFFFFF;
+  --background-colour: transparent;
+
+  width: 100%;
+  max-width: 350px;
+  margin: 0 auto;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Figtree", system-ui, sans-serif;
+}
+
+#box-breathing svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+#box-breathing .breath-text {
+  fill: var(--text-colour);
+  font-size: 17px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+#box-breathing .box-border {
+  fill: none;
+  stroke: var(--box-colour);
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+
+#box-breathing .moving-circle {
+  fill: var(--circle-colour);
+}
+
+
+/* PSYCHOLOGICAL SIGH ORB*/
+
+.stage{
+    display:grid;
+    place-items:center;
+    height:min(68vw,19rem);
+    margin:1rem 0 .4rem
+}
+
+.orb{
+    width:min(66vw,17rem);
+    aspect-ratio:1;
+    border-radius:50%;
+    background:radial-gradient(circle at 50% 42%,var(--glow),var(--accent) 78%);
+    transform:scale(.55);
+    transition-property:transform,opacity;
+    transition-timing-function:ease-in-out;
+    opacity: 0.9;
+}
+
+.cue{
+    text-align:center;
+    font-size:1.5rem;
+    font-weight:700;
+    min-height:2.2rem
+}
+
+.sub{
+    text-align:center;
+    color:var(--b-light);
+    min-height:1.6rem
+}
+
+.center{
+    text-align:center
+}
+
+.note{
+    font-size:.92rem;
+    color:var(--b-light);
+    border-left:3px solid var(--b-med);
+    padding-left:.8rem;
+    margin:1.2rem 0
+}
 
 
 
 
-
-
+ /* body { margin: 0; background: #17233f; } */
+#timer-section {
+  box-sizing: border-box; min-height: 100vh; padding: 32px 16px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+  background: linear-gradient(#17233f, #20324b 70%, #5a5f7e);
+  color: #f3eefb; font-family: system-ui, sans-serif; text-align: center;
+}
+.mt-dial { position: relative; width: min(80vw, 300px); aspect-ratio: 1; }
+.mt-dial svg { width: 100%; transform: rotate(-90deg); }
+.mt-dial circle { fill: none; stroke-width: 5; }
+.mt-track { stroke: rgba(255,255,255,.12); }
+.mt-progress { stroke: #ffd6a0; stroke-linecap: round; stroke-dasharray: 100; }
+.mt-time {
+  position: absolute; inset: 0; display: grid; place-content: center;
+  font-size: 3.5rem; font-weight: 200; font-variant-numeric: tabular-nums;
+}
+#timer-section select {
+  font: inherit; padding: 8px; border-radius: 8px; margin-left: 8px;
+  border: 1px solid #b9aed6; background: #17233f; color: inherit;
+}
+#timer-section input {
+  width: 5em; font: inherit; text-align: center; padding: 8px; border-radius: 8px;
+  border: 1px solid #b9aed6; background: transparent; color: inherit;
+}
+#timer-section button {
+  font-family: ""Figtree", system-ui, sans-serif";
+    min-height: 42px;
+  padding: 0 1.6rem;
+  border-radius: 26px;
+    cursor: pointer;
+  margin: 0.3rem 0;
+    font: 700 1.05rem inherit;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 12px 28px -4px rgba(0, 0, 0, 0.55),
+    0 4px 10px -2px rgba(0, 0, 0, 0.4);
+  padding: 12px 28px; margin: 4px; border-radius: 99px;
+  border: 1px solid #ffd6a0;
+  background: #ffd6a0; color: #17233f;
+  cursor: pointer;
+}
 
 
 

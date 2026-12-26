@@ -303,21 +303,73 @@
 
         <!-- Breathing timers -->
         <article class="b-card" aria-live="polite">
-          <div id="breathe-btns">
+          <div class="breathe-btns">
             <button class="chip" data-mode="res" aria-pressed="true">Box Breathing</button>
             <button class="chip" data-mode="res" aria-pressed="false">Sigh Breathing</button>
           </div>
 
-          <div id="breathe-btns">
+          <div class="breathe-btns">
             <button class="chip" data-mode="res" aria-pressed="false" style="width: 5rem;">Sound</button>
             <button class="chip" data-mode="res" aria-pressed="false" style="width: 5rem;">Timer</button>
           </div>
-          
-          <section id="sigh"></section>
-          <section id="box-breathe" hidden></section>
+                    <hr>
+          <section id="sigh" hidden>
+            <div class="stage"><div class="orb" id="orb"></div></div>
+            <div class="cue" id="cue" aria-live="polite">Sigh Breathing</div>
+            <div class="sub" id="left"></div>
+            <div class="breathe-btns" id="mins" role="group" aria-label="Length">
+              <button class="chip" data-m="3" aria-pressed="false" style="min-height: 25px;">3 min</button>
+              <button class="chip" data-m="5" aria-pressed="true" style="min-height: 25px;">5 min</button>
+              <button class="chip" data-m="10" aria-pressed="false" style="min-height: 25px;">10 min</button>       <!--Remove chip if not needed-->
+            </div>
+            <div class="breathe-btns">
+              
+              <div class="center row"><button class="btn" id="go" aria-pressed="false">Start</button></div>
+              <div class="center row"><button class="btn" id="go" aria-pressed="true">Stop</button></div>  <!--add JS-->
+            </div>
+
+            <p class="note" id="modeNote"></p>
+            <p class="note">Breathe gently through the nose, never strain. If you feel dizzy or tingly, stop and breathe normally. Eyes can be closed; your phone will tap softly at each change if it supports vibration.</p>
+          </section>
+
+
+
+
+
+          <section id="box-breathing" hidden></section>
           <section id="sound" hidden></section>
-          <section id="Timer" hidden></section>
-          <hr>
+
+          <section id="timer-section">
+            <div class="mt-dial">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="mt-track" cx="60" cy="60" r="54"/>
+                <circle class="mt-progress" id="mt-ring" cx="60" cy="60" r="54" pathLength="100"/>
+              </svg>
+              <div class="mt-time" id="mt-time">10:00</div>
+            </div>
+
+            <label>Minutes <input id="mt-minutes" type="number" min="1" max="60" value="10"></label>
+
+            <label>Background sound
+              <select id="mt-sound">
+                <option value="">No sound</option>
+                <option value="brown">Brown noise</option>
+                <option value="sounds/rain.mp3">Rain</option>
+                <option value="sounds/snow.mp3">Snow</option>
+                <option value="sounds/birds.mp3">Birds</option>
+              </select>
+            </label>
+
+            <div>
+              <button id="mt-start">Start</button>
+              <button id="mt-reset">Reset</button>
+            </div>
+            <p id="mt-status" role="status">A bell will sound when your time is up.</p>
+
+            <audio id="mt-audio" playsinline></audio>
+          </section>
+
+
         </article>
 
         <!-- Other techniques checklist -->

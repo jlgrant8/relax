@@ -1,17 +1,12 @@
 
 // ===========================================================
-// HISTORY OF THE DAY ARTICLE - DAILY DISCOVERIES TAB 
+// DAILY DISCOVERIES TAB - HISTORY OF THE DAY ARTICLE
 // ===========================================================
-
+// Museum of Cleveland works well for now - keep smithsonian for later just in case
 (function () {
-  const SI_API_KEY = "DEMO_KEY";
-  const SEARCHES = [     
-    "archaeological site",
-    "geological formation",
-    "historical event",
-    "fossil",
-    "ancient artifact"
-  ];
+  const SI_API_KEY = "DTDkFmPwFM6JFDcMd9hT89gcChD7cQCWjj8HQKTd";
+  const UNITS = ["NMAA", "NMAfA", "NMAI", "NMAH", "CHNDM", "NMNHANTHRO"];
+
 
   // Shown if there's no key or the request fails
   const FALLBACK = [
@@ -71,11 +66,19 @@
   function first(v) { return Array.isArray(v) ? v[0] : v; }
   function textOf(v) { v = first(v); return v && typeof v === "object" ? (v.content || "") : (v || ""); }
 
+  function getDescription(free) {
+    const note = (free.notes || []).find(n =>
+      /description|summary|label/i.test(n.label || "") &&
+      (n.content || "").length > 60
+    );
+    return note ? note.content.replace(/\s*\[\d+\]/g, "") : null;
+  }
+
+
   // Map a Smithsonian Open Access record to shape
   function mapRecord(row) {
     const c = row.content || {};
     const free = c.freetext || {};
-    const notes = (free.notes || []).map(n => n.content).filter(Boolean);
     const media = pick(c, "descriptiveNonRepeating.online_media.media") || [];
     const img = media.find(m => (m.type || "").toLowerCase() === "images");
     return {
@@ -84,7 +87,7 @@
       place: textOf(free.place) || textOf(pick(c, "indexedStructured.geoLocation.L2")) || "Place unknown",
       kind: textOf(free.objectType) || textOf(pick(c, "indexedStructured.object_type")) || "Collection item",
       source: textOf(pick(c, "descriptiveNonRepeating.data_source")) || "Smithsonian",
-      description: notes[0] || textOf(free.physicalDescription) || "No description is available for this record yet.",
+      description: getDescription(free),
       image: img ? img.content : null,
       url: pick(c, "descriptiveNonRepeating.record_link")
     };
@@ -93,17 +96,65 @@
   async function fetchSmithsonian() {
     if (!SI_API_KEY) throw new Error("no key");
     const seed = daySeed();
-    const q = SEARCHES[seed % SEARCHES.length] + " AND online_media_type:\"Images\"";
-    const base = "https://api.si.edu/openaccess/api/v1.0/search?api_key=" + encodeURIComponent(SI_API_KEY) +
-                 "&q=" + encodeURIComponent(q);
+    const base = "https://api.si.edu/openaccess/api/v1.0/search" +
+    "?api_key=" + encodeURIComponent(SI_API_KEY) +
+    "&q=" + encodeURIComponent("unit_code:" + UNITS[seed % UNITS.length] + " AND online_media_type:Images");
+
     const head = await (await fetch(base + "&rows=0")).json();
-    const total = Math.min(pick(head, "response.rowCount") || 0, 1000);
+    const total = pick(head, "response.rowCount") || 0;
+    console.log("Total results:", total);
     if (!total) throw new Error("no results");
-    const start = (seed * 7919) % total;
-    const res = await (await fetch(base + "&rows=1&start=" + start)).json();
-    const row = pick(res, "response.rows.0");
-    if (!row) throw new Error("empty");
-    return mapRecord(row);
+
+    const boring = /sherd|shard|fragment|flake|sample|cupstone|stamp/i;
+
+    for (let attempt = 0; attempt < 1; attempt++) {
+      const start = ((seed + attempt) * 7919) % Math.max(total - 100, 1);
+      const res = await (await fetch(base + "&rows=100&start=" + start)).json();
+      const items = (pick(res, "response.rows") || []).map(mapRecord);
+
+      const withImage = items.filter(i => i.image);
+      const described = withImage.filter(i => i.description);
+      const pool = described.filter(i => !boring.test(i.title));
+      console.log("records:", items.length, "image:", withImage.length,
+                  "+ description:", described.length, "+ not boring:", pool.length);
+
+      if (pool.length) return pool[seed % pool.length];
+    }
+    throw new Error("nothing good in three batches");
+  }
+
+  async function fetchCleveland() {
+    const seed = daySeed();
+    const DEPTS = ["Egyptian and Ancient Near Eastern Art", "Greek and Roman Art", "Medieval Art"];
+    const base = "https://openaccess-api.clevelandart.org/api/artworks/?has_image=1&cc0=1" +
+                "&department=" + encodeURIComponent(DEPTS[seed % DEPTS.length]);
+
+    const res = await (await fetch(base + "&limit=1000")).json();
+
+    const pool = res.data.filter(a => a.description && a.images?.web);
+    console.log("got:", res.data.length,
+              "described:", res.data.filter(a => a.description).length,
+              "with image:", res.data.filter(a => a.images?.web).length,
+              "usable:", pool.length);
+    if (!pool.length) throw new Error("nothing good in this batch");
+
+
+    // Prefer items with a "did you know" fact
+    const fun = pool.filter(a => a.did_you_know);
+    const list = fun.length ? fun : pool;
+    const a = list[seed % list.length];
+
+    const text = [a.description, a.did_you_know].filter(Boolean).join(" Did you know? ");
+    return {
+      title: a.title,
+      era: a.creation_date || "Date unknown",
+      place: a.find_spot || a.culture?.[0] || "Place unknown",
+      kind: a.type || "Object",
+      source: "Cleveland Museum of Art",
+      description: text.replace(/<[^>]*>/g, ""),
+      image: a.images.web.url,
+      url: a.url
+    };
   }
 
   function addMeta(list, icon, label) {
@@ -150,9 +201,16 @@
   }
 
   async function load() {
+    const key = "dd-artifact-v10-" + daySeed();
     try {
-      render(await fetchSmithsonian());
+      const saved = localStorage.getItem(key);
+      if (saved) return render(JSON.parse(saved));
+
+      const item = await fetchCleveland();
+      localStorage.setItem(key, JSON.stringify(item));
+      render(item);
     } catch (e) {
+      console.log(e);
       render(FALLBACK[daySeed() % FALLBACK.length]);
     }
   }
@@ -164,7 +222,7 @@
 
 
 // ===========================================================
-// WORD OF THE DAY ARTICLE - DAILY DISCOVERIES TAB 
+// DAILY DISCOVERIES TAB - WORD OF THE DAY ARTICLE
 // ===========================================================
 
 
@@ -380,4 +438,265 @@
   }
 
   loadRock().then(renderRock);
+})();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ===========================================================
+// RELAX TAB - BREATHING BOX 
+// ===========================================================
+
+
+(function () {
+
+  // =================================
+  // SETTINGS
+  // =================================
+
+  const settings = {
+    breatheIn: 4,       // Seconds
+    holdAfterIn: 4,     // Seconds
+    breatheOut: 4,      // Seconds
+    holdAfterOut: 4,    // Seconds
+
+    rotations: 5,       // Number of complete rounds
+
+    boxColour: "#69BFAF",
+    circleColour: "#F2A65A",
+    textColour: "#FFFFFF",
+
+    boxSize: 300        // Size of square
+  };
+
+  // =================================
+  // ANIMATION CODE
+  // =================================
+
+  const container = document.getElementById("box-breathing");
+
+  container.style.setProperty("--box-colour", settings.boxColour);
+  container.style.setProperty("--circle-colour", settings.circleColour);
+  container.style.setProperty("--text-colour", settings.textColour);
+
+  const size = settings.boxSize;
+  const padding = 15;
+  const start = padding;
+  const end = size - padding;
+
+  // Start bottom-left, then go up, right, down, left
+  const path = `
+    M ${start} ${end}
+    L ${start} ${start}
+    L ${end} ${start}
+    L ${end} ${end}
+    L ${start} ${end}
+  `;
+
+  container.innerHTML = `
+    <svg viewBox="0 0 ${size} ${size}">
+      <path
+        class="box-border"
+        d="${path}"
+      />
+
+      <circle
+        class="moving-circle"
+        r="8"
+      >
+        <animateMotion
+          id="circle-motion"
+          dur="${settings.breatheIn +
+                settings.holdAfterIn +
+                settings.breatheOut +
+                settings.holdAfterOut}s"
+          repeatCount="${settings.rotations}"
+          path="${path}"
+          rotate="auto"
+        />
+      </circle>
+
+      <text
+        id="breath-label"
+        class="breath-text"
+        x="${size / 2}"
+        y="${size / 2}"
+      >
+        Get ready
+      </text>
+    </svg>
+  `;
+
+  const label = container.querySelector("#breath-label");
+
+  const stages = [
+    { text: "Breathe in", duration: settings.breatheIn },
+    { text: "Hold", duration: settings.holdAfterIn },
+    { text: "Breathe out", duration: settings.breatheOut },
+    { text: "Hold", duration: settings.holdAfterOut }
+  ];
+
+  let stageIndex = 0;
+  let rotation = 0;
+  let timer;
+
+  function showStage() {
+    if (rotation >= settings.rotations) {
+      label.textContent = "Complete";
+      return;
+    }
+
+    const stage = stages[stageIndex];
+    label.textContent = stage.text;
+
+    timer = setTimeout(() => {
+      stageIndex++;
+
+      if (stageIndex >= stages.length) {
+        stageIndex = 0;
+        rotation++;
+      }
+
+      showStage();
+
+    }, stage.duration * 1000);
+  }
+
+  // Start animation
+  showStage();
+
+})();
+
+
+// ===========================================================
+// RELAX TAB - TIMER
+// ===========================================================
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const audio = $('mt-audio'), input = $('mt-minutes'), picker = $('mt-sound'), start = $('mt-start');
+  const RATE = 22050, BELL = 6;
+  const loops = {}; // each sound is prepared once, then reused
+  let total = 600, job = 0;
+
+  const say = msg => $('mt-status').textContent = msg;
+  const toInt = x => Math.max(-1, Math.min(1, x)) * 32767;
+
+  // Blend the end of a clip into its start so it repeats without a click
+  function seamless(raw) {
+    const fade = Math.min(RATE * 2, Math.floor(raw.length / 4));
+    const out = new Int16Array(raw.length - fade);
+    for (let i = 0; i < out.length; i++) {
+      const w = i < fade ? i / fade : 1;
+      out[i] = toInt(raw[i] * w + (w < 1 ? raw[out.length + i] * (1 - w) : 0));
+    }
+    return out;
+  }
+
+  async function getLoop(name) {
+    if (loops[name]) return loops[name];
+    if (name === '') return loops[name] = new Int16Array(RATE * 10);
+    let raw;
+    if (name === 'brown') {
+      let last = 0;
+      raw = Float32Array.from({ length: RATE * 30 }, () => {
+        last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02;
+        return last * 3;
+      });
+    } else {
+      const res = await fetch(name);
+      if (!res.ok) throw new Error('missing file');
+      const ctx = new OfflineAudioContext(1, 1, RATE);
+      raw = (await ctx.decodeAudioData(await res.arrayBuffer())).getChannelData(0);
+    }
+    return loops[name] = seamless(raw);
+  }
+
+  // One track: the sound repeated for the chosen time, then the bell
+  function makeTrack(loop, seconds) {
+    const samples = seconds * RATE;
+    const parts = Array(Math.floor(samples / loop.length)).fill(loop);
+    const rest = samples % loop.length;
+    parts.push(loop.subarray(0, rest));
+
+    const end = new Int16Array(BELL * RATE);
+    for (let i = 0; i < end.length; i++) {
+      const t = i / RATE;
+      const tone = Math.sin(2 * Math.PI * 528 * t) + 0.4 * Math.sin(2 * Math.PI * 1056 * t);
+      const bell = tone * Math.exp(-t * 0.7) * Math.min(1, t * 100) * 0.6;
+      const background = loop[(rest + i) % loop.length] / 32767 * Math.max(0, 1 - t / 3);
+      end[i] = toInt(bell + background);
+    }
+    parts.push(end);
+
+    const bytes = (samples + end.length) * 2;
+    const header = new DataView(new ArrayBuffer(44));
+    const text = (pos, s) => [...s].forEach((c, i) => header.setUint8(pos + i, c.charCodeAt(0)));
+    text(0, 'RIFF'); header.setUint32(4, 36 + bytes, true);
+    text(8, 'WAVEfmt '); header.setUint32(16, 16, true);
+    header.setUint16(20, 1, true); header.setUint16(22, 1, true);
+    header.setUint32(24, RATE, true); header.setUint32(28, RATE * 2, true);
+    header.setUint16(32, 2, true); header.setUint16(34, 16, true);
+    text(36, 'data'); header.setUint32(40, bytes, true);
+    return new Blob([header, ...parts], { type: 'audio/wav' });
+  }
+
+  function show(remaining) {
+    const s = Math.ceil(remaining);
+    $('mt-time').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    $('mt-ring').style.strokeDashoffset = 100 * (1 - remaining / total);
+  }
+
+  // Get the track ready in advance so Start can play it straight away
+  async function prepare() {
+    const mine = ++job;
+    audio.pause();
+    start.disabled = true;
+    start.textContent = 'Start';
+    total = Math.min(60, Math.max(1, Math.round(input.value) || 10)) * 60;
+    show(total);
+    say('Getting your sound ready...');
+    try {
+      const loop = await getLoop(picker.value);
+      if (mine !== job) return; // the choice changed while loading
+      URL.revokeObjectURL(audio.src);
+      audio.src = URL.createObjectURL(makeTrack(loop, total));
+      start.disabled = false;
+      say('A bell will sound when your time is up.');
+    } catch (e) {
+      if (mine === job) say('That sound could not be loaded. Choose another one.');
+    }
+  }
+
+  start.onclick = () => {
+    if (!audio.paused) return audio.pause();
+    audio.play().catch(() => say('Could not start sound. Tap Start again.'));
+  };
+  audio.onplay = () => { start.textContent = 'Pause'; say('Keep your volume up.'); };
+  audio.onpause = () => { if (!audio.ended && audio.currentTime) start.textContent = 'Resume'; };
+  audio.onended = () => { start.textContent = 'Start'; };
+  audio.ontimeupdate = () => {
+    show(Math.max(0, total - audio.currentTime));
+    if (audio.currentTime >= total) say('Your time is up.');
+  };
+
+  $('mt-reset').onclick = prepare;
+  input.onchange = prepare;
+  picker.onchange = prepare;
+  prepare();
 })();
