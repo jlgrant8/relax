@@ -130,7 +130,8 @@
                 "&department=" + encodeURIComponent(DEPTS[seed % DEPTS.length]);
 
     const res = await (await fetch(base + "&limit=1000")).json();
-
+    // Switch to this if only want long length descriptions
+    // const pool = res.data.filter(a => a.description?.length > 200 && a.images?.web);    
     const pool = res.data.filter(a => a.description && a.images?.web);
     console.log("got:", res.data.length,
               "described:", res.data.filter(a => a.description).length,
