@@ -63,7 +63,7 @@ main {
     max-width: var(--content-width);
     position: relative;
     margin: 0 auto;
-    padding: 0 1.1rem 4rem;     /* CHANGED */
+    padding: 0 1.1rem 5rem;     /* CHANGED */
     border-radius: 1.0em;
     background:
         radial-gradient(ellipse at 20% 30%, var(--colour-1), transparent 60%),
@@ -141,7 +141,7 @@ h3 {
 }
 
 .hero-image {
-    height: 16rem;
+    height: 20rem;
     overflow: hidden;
     position: relative;    /* NEW */
 
@@ -227,7 +227,7 @@ body { font-family: "DM Sans", system-ui, sans-serif; }
 #sunshine {
     background-color: rgb(from var(--bg) r g b / 0.9);
     max-width: var(--content-width);
-    margin: 0 0;
+    margin: -1rem 0 0;
     padding: 0.5rem 0 1.5rem 0;
     text-align: center;
     border-radius: 1.0em;
@@ -369,15 +369,11 @@ button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
         object-fit: cover;
             top: -400px;
     }
-
     #sunshine {
-        margin: 2rem 0;
+        margin: -3rem 0 2rem;
     }
 
 }
-
-
-
 
 
 

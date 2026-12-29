@@ -3,7 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Relax</title>
+
+    <!--Web app capability-->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Elsewhere">
+    
+    <title>Elsewhere</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="styles_tabs.css">
 
@@ -146,7 +151,7 @@
         </div>
       </section>
 
-      <section id="daily-discovery" aria-labelledby="dd-heading" >
+      <section id="daily-discovery" aria-labelledby="dd-heading" hidden>
         <div class="dd-hero">
           <svg viewBox="0 0 360 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
             <defs>
@@ -208,7 +213,52 @@
             <a class="dd-source" id="dd-source" href="#" target="_blank" rel="noopener" hidden>Read the full record</a>
           </div>
         </article>
-        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <article class="dd-card" aria-live="polite" style="margin-top: 24px;">
+
+        <p class="dd-status" id="dd-h-status">Turning back the clock…</p>
+
+        <div id="dd-h-content" hidden>
+          <h3 class="dd-title" id="dd-h-title"></h3>
+          <ul class="dd-meta" id="dd-h-meta"></ul>
+
+          <figure class="dd-photo" id="dd-h-photo" hidden>
+            <img id="dd-h-img" alt="" loading="lazy">
+          </figure>
+
+          <p class="dd-body" id="dd-h-body"></p>
+
+          <h4 class="dd-sub">Key details</h4>
+          <ul class="dd-details" id="dd-h-details"></ul>
+
+          <a class="dd-source" id="dd-h-source" href="#" target="_blank" rel="noopener" hidden>Read more on Wikipedia</a>
+        </div>
+
+      </article>
+
+
+
+
+
+
+
+
+
+
+
         <!--Word of the day-->
         <article class="dd-card" aria-live="polite" style="margin-top: 24px;">
           <p class="dd-status" id="dd-w-status">Finding today's word…</p>
@@ -248,7 +298,7 @@
         </article>
       </section>
 
-      <section id="breathe" aria-labelledby="b-heading" hidden>
+      <section id="breathe" aria-labelledby="b-heading" >
         <div class="b-hero">
           <svg viewBox="0 0 360 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
             <defs>
@@ -439,7 +489,7 @@
                   class="nav-icon"
               >
               <br>
-              <span>Discover</span>    
+              <span style="color: #cf9b7b">Discover</span>    
           </button>
           <button role="tab" aria-selected="false" data-tab="relax">
               <img
@@ -450,7 +500,7 @@
                   class="nav-icon"
               >
               <br>
-              <span>Relax</span>      
+              <span style="color: #35445A">Relax</span>      
 
           </button>
           <button role="tab" aria-selected="false" data-tab="settings">

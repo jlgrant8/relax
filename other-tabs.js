@@ -443,16 +443,115 @@
 
 
 
+(function () {
+  const HISTORY_URL = "history.json";   // path to your file
 
+  const $ = id => document.getElementById(id);
 
+  const ICONS = {
+    clock:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+    hourglass:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg>'
+  };
 
+  function addMeta(list, icon, label) {
+    const li = document.createElement("li");
+    li.insertAdjacentHTML("beforeend", icon);
+    li.appendChild(document.createTextNode(label));
+    list.appendChild(li);
+  }
 
+  function addDetail(list, iconKey, label, value) {
+    if (!value) return;
+    const li = document.createElement("li");
+    const icon = document.createElement("div");
+    icon.className = "dd-icon";
+    icon.innerHTML = ICONS[iconKey];
+    const txt = document.createElement("div");
+    const s = document.createElement("strong"); s.textContent = label;
+    const v = document.createElement("span"); v.className = "dd-val"; v.textContent = value;
+    txt.append(s, v);
+    li.append(icon, txt);
+    list.appendChild(li);
+  }
 
+  // Only allow real web links (blocks javascript: and similar)
+  function safeUrl(u) {
+    try {
+      const url = new URL(u);
+      return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+    } catch (e) { return ""; }
+  }
 
+  // The file's keys look like "07-20" (month-day), using the viewer's local date
+  function todayKey() {
+    const d = new Date();
+    return String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
 
+  function showMessage(text) {
+    $("dd-h-status").textContent = text;
+    $("dd-h-status").hidden = false;
+    $("dd-h-content").hidden = true;
+  }
 
+  function yearsAgo(year) {
+    const n = new Date().getFullYear() - Number(year);
+    if (!Number.isFinite(n) || n < 0) return "";
+    return n === 0 ? "This year" : n === 1 ? "1 year ago" : n.toLocaleString() + " years ago";
+  }
 
+  function render(item) {
+    $("dd-h-title").textContent = item.title || "Untitled event";
 
+    const meta = $("dd-h-meta");
+    meta.textContent = "";
+    addMeta(meta, ICONS.clock, "This day in history");
+    if (item.year) addMeta(meta, ICONS.calendar, String(item.year));
+
+    $("dd-h-body").textContent = item.description || "";
+
+    const photo = $("dd-h-photo");
+    const img = $("dd-h-img");
+    const imgUrl = safeUrl(item.image);
+    if (imgUrl) {
+      img.onerror = () => { photo.hidden = true; };   // hide the frame if the image won't load
+      img.src = imgUrl;
+      img.alt = item.title || "";
+      photo.hidden = false;
+    } else {
+      photo.hidden = true;
+    }
+
+    const details = $("dd-h-details");
+    details.textContent = "";
+    addDetail(details, "calendar", "Date", item.date);
+    addDetail(details, "clock", "Year", item.year ? String(item.year) : "");
+    addDetail(details, "hourglass", "How long ago", yearsAgo(item.year));
+
+    const src = $("dd-h-source");
+    const link = safeUrl(item.link);
+    if (link) { src.href = link; src.hidden = false; } else src.hidden = true;
+
+    $("dd-h-status").hidden = true;
+    $("dd-h-content").hidden = false;
+  }
+
+  async function load() {
+    try {
+      const r = await fetch(HISTORY_URL);
+      if (!r.ok) throw new Error(r.status);
+      const data = await r.json();
+      const item = data[todayKey()];
+      if (!item) return showMessage("No entry for today yet. Check back tomorrow.");
+      render(item);
+    } catch (e) {
+      showMessage("Couldn't load today's entry just now.");
+    }
+  }
+
+  load();
+})();
 
 
 
