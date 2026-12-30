@@ -86,6 +86,15 @@ h1 {
     letter-spacing: -0.01em;
     color: var(--bg);
     text-shadow: 0 2px 18px rgba(0,0,0,.35);
+
+    
+  font-family: "Fraunces", Georgia, serif;
+  /* font-style: italic; */
+  font-weight: 400;
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  font-size: clamp(2rem, 9vw, 2.9rem);
+  /* line-height: 1.02; */
+
 }
 
 /* Font type from body */
@@ -96,6 +105,8 @@ h2 {
     font-family: "Fraunces", Georgia, serif;
     margin: 1em 0;
     color: rgb(from var(--bg) r g b / 0.9)
+
+    
 }
 
 h3 {
@@ -187,40 +198,10 @@ body { font-family: "DM Sans", system-ui, sans-serif; }
           mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 100%);
     border-radius: 1.0em;
 
+
 }
 
-/* .greeting h1 {
-    If I need specific changes to the greeting
-} */
 
-
-/* GREETING */
-.greetingfffff {
-    /* position: absolute; */
-    /* top: 1rem; */
-    /* left: 1rem; */
-    /* z-index: 1; */
-
-    /* display: inline-block; */
-
-    position: relative;
-    margin: 0 0;
-
-    width: 100%;
-    padding: 0.9rem 1rem 1.8rem;
-
-    color:#252F40 ;
-    background: var(--bg);
-    /* backdrop-filter: blur(1px);
-    -webkit-backdrop-filter: blur(1px); */
-
-    /* border-radius: 0.7rem; */
-    font-size: 2.4rem;
-
-    font-family: var(--header-font), serif;  /* NEW */
-    font-weight: 500;  /* NEW */
-    letter-spacing: -.035em;  /* NEW */
-}
 
 /* SUNSHINE SECTION */
 
@@ -255,6 +236,11 @@ svg {
 .mountains .m-snow       { fill: var(--m-snow); }
 .mountains .m-snow-shade { fill: var(--m-snow-shade); }
 
+.ring {
+    opacity: 0;
+    transition: opacity 0.6s ease-in;      /* JS changes this duration for the exhale */
+}
+.ring.on { opacity: 1; }
 
 /* Label and Buttons */
 
@@ -273,7 +259,6 @@ svg {
     justify-content: center;
 }
 #sunshine button {
-    background-color: var(--m-light);
     color: var(--ink);
     opacity: .75; 
     box-shadow:
@@ -283,9 +268,11 @@ svg {
 
     font: inherit; 
     cursor: pointer;
-    padding: 10px 22px; border-radius: 999px;
-    background: rgba(255,255,255,.45); border: 1px solid rgba(255,255,255,.7);
-        font-size: 1.0rem;
+    padding: 10px 22px; 
+    border-radius: 999px;
+    background: rgba(255,255,255,.45); 
+    border: 1px solid rgba(255,255,255,.7);
+    font-size: 1.0rem;
 }
 
 
@@ -336,7 +323,30 @@ button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .item h2 {
     color: var(--accent);
 }
+.item-heading {
+  display: flex; 
+align-items: center;
+  justify-content: space-between; 
+  gap: 24px;
+}
+.item-heading button {
+    color: var(--ink);
+    opacity: .75; 
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.08), /* subtle top-edge catchlight */
+        0 12px 28px -4px rgba(0, 0, 0, 0.55),     /* deep ambient shadow */
+        0 4px 10px -2px rgba(0, 0, 0, 0.4);       /* crisp edge grounding */
 
+    font: inherit; 
+    cursor: pointer;
+    padding: 1px 8px; 
+    border-radius: 999px;
+    background: rgba(255,255,255,.45); 
+    border: 1px solid rgba(255,255,255,.7);
+    font-size: 1rem;
+    height: 1.8rem;
+    width: 3rem;
+}
 
 
 

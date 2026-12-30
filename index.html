@@ -20,7 +20,7 @@
 
   <body>
     <main>
-      <section id="today" hidden>
+      <section id="today">
         <div class="hero">
           <div class="greeting">
             <h1>Good Evening</h1>
@@ -37,8 +37,8 @@
         </div>
 
         <div id="sunshine">
-          <div class="sun-stage">
-            <div class="sun">
+          <!-- <div class="sun-stage">
+            <div class="sun"> -->
               <svg viewBox="0 0 400 260" role="img" aria-label="A sun rising behind a mountain">
                 <!-- Sun rings -->
                 <circle id="ring4" class="ring" cx="200" cy="170" r="150" fill="var(--ring4)" fill-opacity="0.35"/>
@@ -70,8 +70,8 @@
                   <polygon class="m-snow-shade" points="325,120 325,148 334,136 343,138"/>
                 </g>
               </svg>
-            </div>
-          </div>
+            <!-- </div>
+          </div> -->
 
           <div class="sun-label">
             <p id="instruction" aria-live="polite">Ready when you are</p>
@@ -83,11 +83,14 @@
             <button id="stop" disabled>Stop</button>
           </div>
         </div>
-
-        <h2>Today's Tasks:</h2>
+        <br>
+        <div class="item-heading">
+          <h2>Daily Routine:</h2>
+          <button id="edit-routine">Edit</button>
+        </div>
 
         <div id="list-am">
-          <label class="item">
+          <label class="item routine">
             <input type="checkbox">
             <span>
               <b>Go outside for daylight</b>
@@ -95,7 +98,7 @@
             </span>
           </label>
 
-          <label class="item">
+          <label class="item routine">
             <input type="checkbox">
             <span>
               <b>Breathe for 5 minutes</b>
@@ -103,7 +106,7 @@
             </span>
           </label>
 
-          <label class="item">
+          <label class="item routine">
             <input type="checkbox">
             <span>
               <b>Eat breakfast with some carbohydrate</b>
@@ -116,8 +119,13 @@
         <hr>
         <br>
 
+
+        <div class="item-heading">
+          <h2>Today's Tasks:</h2>
+          <button id="edit-tasks">Edit</button>
+        </div>
         <div id="list-pm">
-          <label class="item">
+          <label class="item tasks">
             <input type="checkbox">
             <span>
               <b>Dim the lights and screens</b>
@@ -125,7 +133,7 @@
             </span>
           </label>
 
-          <label class="item">
+          <label class="item tasks">
             <input type="checkbox">
             <span>
               <b>Warm bath or shower</b>
@@ -133,7 +141,7 @@
             </span>
           </label>
 
-          <label class="item">
+          <label class="item tasks">
             <input type="checkbox">
             <span>
               <b>Slow music or muscle relaxation</b>
@@ -141,7 +149,7 @@
             </span>
           </label>
 
-          <label class="item">
+          <label class="item tasks">
             <input type="checkbox">
             <span>
               <b>Aim for your usual bedtime window</b>
@@ -298,7 +306,7 @@
         </article>
       </section>
 
-      <section id="breathe" aria-labelledby="b-heading" >
+      <section id="breathe" aria-labelledby="b-heading" hidden>
         <div class="b-hero">
           <svg viewBox="0 0 360 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
             <defs>
@@ -520,6 +528,7 @@
 
     <!-- Scripts -->
     <script src="other-tabs.js"></script>
+    <script src="app.js"></script>
 
   </body>
 </html>
