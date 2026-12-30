@@ -20,7 +20,7 @@
 
   <body>
     <main>
-      <section id="today">
+      <section id="today" hidden>
         <div class="hero">
           <div class="greeting">
             <h1>Good Evening</h1>
@@ -306,8 +306,12 @@
         </article>
       </section>
 
-      <section id="breathe" aria-labelledby="b-heading" hidden>
-        <div class="b-hero">
+
+
+
+
+      <section class="page" id="breathe" aria-labelledby="p-heading"  hidden >
+        <div class="p-hero">
           <svg viewBox="0 0 360 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
             <defs>
               <linearGradient id="dd-sky" x1="0" y1="0" x2="0" y2="1">
@@ -355,12 +359,12 @@
             <path d="M0 246 C80 232 150 238 220 246 S320 256 360 244 V270 H0Z" fill="#252F40"/>
           </svg>
 
-          <h2 class="b-heading" id="b-heading">Relaxation Techniques</h2>
+          <h2 class="p-heading" id="p-heading">Relaxation Techniques</h2>
         </div>
         <br>
 
         <!-- Breathing timers -->
-        <article class="b-card" aria-live="polite">
+        <article class="p-card" aria-live="polite">
           <div class="breathe-btns">
             <button class="chip" data-mode="res" aria-pressed="true">Box Breathing</button>
             <button class="chip" data-mode="res" aria-pressed="false">Sigh Breathing</button>
@@ -431,9 +435,9 @@
         </article>
 
         <!-- Other techniques checklist -->
-        <article class="b-card" aria-live="polite" style="margin-top: 24px;">
+        <article class="p-card" aria-live="polite" style="margin-top: 24px;">
           <div id="others">
-            <h3 class="b-title">Other Techniques:</h3>
+            <h3 class="p-title">Other Techniques:</h3>
 
             <div id="list-pm">
               <label class="item">
@@ -471,6 +475,283 @@
           </div>
         </article>
       </section>
+
+
+
+
+
+
+
+      <section class="page" id="tasks" aria-labelledby="p-heading" >
+        <div class="p-hero">
+          <svg viewBox="0 0 360 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="dd-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#64766A"/>
+                <stop offset="1" stop-color="#64766A"/>   <!--what is this?-->
+              </linearGradient>
+
+              <radialGradient id="dd-glow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#fff3dc" stop-opacity=".9"/>
+                <stop offset="1" stop-color="#fff3dc" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <rect width="360" height="270" fill="url(#dd-sky)"/>
+
+            <defs>
+              <radialGradient id="rx-glow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#fff3dc" stop-opacity=".9"/>
+                <stop offset="1" stop-color="#fff3dc" stop-opacity="0"/>
+              </radialGradient>
+              <path id="rx-petal" d="M0 0 C-15 -12 -17 -36 0 -54 C17 -36 15 -12 0 0Z"/>
+            </defs>
+            <template>
+            <g transform="translate(0 -20)">
+              <!-- Sun behind lotus -->
+              <circle class="rx-breathe" cx="262" cy="128" r="92" fill="url(#rx-glow)"/>
+              <circle cx="262" cy="128" r="46" fill="#ffdd99"/>
+
+              <!-- Lotus -->
+              <g transform="translate(262 172) scale(1.5)" stroke="#fff6ea" stroke-opacity=".55" stroke-width=".8" stroke-linejoin="round">
+                <use href="#rx-petal" transform="rotate(-72) scale(.8)"  fill="#4F6580"/>
+                <use href="#rx-petal" transform="rotate(72) scale(.8)"   fill="#4F6580"/>
+                <use href="#rx-petal" transform="rotate(-46) scale(.92)" fill="#6C819A"/>
+                <use href="#rx-petal" transform="rotate(46) scale(.92)"  fill="#6C819A"/>
+                <use href="#rx-petal" transform="rotate(-22)"            fill="#8FA2B5"/>
+                <use href="#rx-petal" transform="rotate(22)"             fill="#8FA2B5"/>
+                <use href="#rx-petal" transform="scale(1.08)"            fill="#B6C4D1"/>
+              </g>
+            </g>
+</template>
+            <!-- Stratigraphy -->
+            <path d="M0 176 C50 150 100 150 150 168 S260 190 360 160 V270 H0Z" fill="#C8D6C5"/>
+            <path d="M0 200 C60 178 120 182 180 196 S300 214 360 190 V270 H0Z" fill="#A7BBA5"/>
+            <path d="M0 224 C70 206 130 212 200 222 S310 238 360 220 V270 H0Z" fill="#849B83"/>
+            <path d="M0 246 C80 232 150 238 220 246 S320 256 360 244 V270 H0Z" fill="#535B50"/>
+          </svg>
+
+          <h2 class="p-heading" id="p-heading">Task Management</h2>
+        </div>
+        <br>
+
+<article class="p-card" aria-live="polite">
+              <h3 class="p-title">Manage your daily tasks:</h3>
+              <hr>
+            <p class="instructions">Organise your routines, plan upcoming tasks and keep track of what you've completed. 
+              Your daily tasks and routines appear on your Today homepage.
+            </p>
+</article>
+
+
+        <!-- Other techniques checklist -->
+        <article class="p-card" aria-live="polite" style="margin-top: 24px;">
+          <div id="others">
+            <div style="display:flex; justify-content: space-between; gap: 1rem; align-items: center;">
+            <h3 class="p-title">Morning Routine:</h3>
+            <button class="add-task" id="edit-morning">Edit tasks</button>
+
+            </div>  
+
+              <label class="item">
+
+                <span>
+                  <b>Cold Water</b>
+                  <small>Warm light only after sunset.</small>
+                </span>
+              </label>
+
+              <label class="item">
+
+                <span>
+                  <b>Warm bath or shower</b>
+                  <small>1–2 hours before bed.</small>
+                </span>
+              </label>
+
+              <label class="item">
+
+                <span>
+                  <b>Slow music or muscle relaxation</b>
+                  <small>Use the Relax tab.</small>
+                </span>
+              </label>
+
+              <label class="item">
+
+                <span>
+                  <b>Aim for your usual bedtime window</b>
+                  <small>Regular beats perfect.</small>
+                </span>
+              </label>
+              <button class="add-task" id="add-morning">+ Add task</button>
+              
+              <br><hr><br>
+              <h3 class="p-title">Evening Routine:</h3>
+
+
+              <label class="item">
+                <span>
+                  <b>Cold Water</b>
+                  <small>Warm light only after sunset.</small>
+                </span>
+              </label>
+
+              <label class="item">
+                <span>
+                  <b>Warm bath or shower</b>
+                  <small>1–2 hours before bed.</small>
+                </span>
+              </label>
+              
+              <button class="add-task" id="add-evening">+ Add task</button>
+            
+
+          </div>
+        </article>
+
+        <!-- Other techniques checklist -->
+        <article class="p-card" aria-live="polite" style="margin-top: 24px;">
+                  <div id="others">
+            <div style="display:flex; justify-content: space-between; gap: 1rem; align-items: center;">
+            <h3 class="p-title">Today's Tasks:</h3>
+            <button class="add-task" id="edit-today">Edit tasks</button>
+
+            </div>  
+              <label class="item">
+
+                <span>
+                  <b>Cold Water</b>
+                  <small>Warm light only after sunset.</small>
+                </span>
+              </label>
+
+              <label class="item">
+
+                <span>
+                  <b>Warm bath or shower</b>
+                  <small>1–2 hours before bed.</small>
+                </span>
+              </label>
+
+              <label class="item">
+
+                <span>
+                  <b>Slow music or muscle relaxation</b>
+                  <small>Use the Relax tab.</small>
+                </span>
+              </label>
+
+              <label class="item">
+
+                <span>
+                  <b>Aim for your usual bedtime window</b>
+                  <small>Regular beats perfect.</small>
+                </span>
+              </label>
+              <button class="add-task" id="add-morning">+ Add task</button>
+              
+
+
+            
+              <div class="side-group">
+            <h3 class="p-title">Tomorrow's Tasks:</h3>
+            <button class="add-task" id="edit-today">Edit tasks</button>
+            </div>
+                        <hr>
+                          <p class="instructions">Plan ahead. Anything you add here will automatically appear in your Today list when the new day begins.</p>
+
+
+              <label class="item">
+                <span>
+                  <b>Cold Water</b>
+                  <small>Warm light only after sunset.</small>
+                </span>
+              </label>
+
+              <label class="item">
+                <span>
+                  <b>Warm bath or shower</b>
+                  <small>1–2 hours before bed.</small>
+                </span>
+              </label>
+              
+              <button class="add-task" id="add-evening">+ Add task</button>
+            
+
+          </div>
+        </article>
+      </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
       <!-- Navigation bar -->
       <nav role="tablist" aria-label="Sections">
