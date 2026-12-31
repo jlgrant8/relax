@@ -535,23 +535,24 @@
         </div>
         <br>
 
-<article class="p-card" aria-live="polite">
-              <h3 class="p-title">Manage your daily tasks:</h3>
-              <hr>
-            <p class="instructions">Organise your routines, plan upcoming tasks and keep track of what you've completed. 
-              Your daily tasks and routines appear on your Today homepage.
-            </p>
-</article>
+        <article class="p-card" aria-live="polite">
+          <h3 class="p-title">Manage your daily tasks:</h3>
+          <hr>
+          <p class="instructions">Organise your routines, plan upcoming tasks and keep track of what you've completed. 
+            Your daily tasks and routines appear on your Today homepage.
+          </p>
+        </article>
 
 
         <!-- Other techniques checklist -->
         <article class="p-card" aria-live="polite" style="margin-top: 24px;">
           <div id="others">
-            <div style="display:flex; justify-content: space-between; gap: 1rem; align-items: center;">
-            <h3 class="p-title">Morning Routine:</h3>
-            <button class="add-task" id="edit-morning">Edit tasks</button>
-
+            <div class="side-group" style="margin-top: 0;">
+              <h3 class="p-title">Morning Routine:</h3>
+              <button class="add-task" id="edit-morning">Edit tasks</button>
             </div>  
+            <hr>
+            <p class="instructions">Plan ahead. Anything you add here will automatically appear in your Today list when the new day begins.</p>
 
               <label class="item">
 
@@ -586,8 +587,14 @@
               </label>
               <button class="add-task" id="add-morning">+ Add task</button>
               
-              <br><hr><br>
+
+            <div class="side-group">
               <h3 class="p-title">Evening Routine:</h3>
+              <button class="add-task" id="edit-today">Edit tasks</button>
+            </div>  
+            <hr>
+            <p class="instructions">Plan ahead. Anything you add here will automatically appear in your Today list when the new day begins.</p>
+
 
 
               <label class="item">
@@ -606,18 +613,20 @@
               
               <button class="add-task" id="add-evening">+ Add task</button>
             
-
           </div>
         </article>
 
         <!-- Other techniques checklist -->
         <article class="p-card" aria-live="polite" style="margin-top: 24px;">
-                  <div id="others">
-            <div style="display:flex; justify-content: space-between; gap: 1rem; align-items: center;">
+          <div id="others">
+            <div class="side-group" style="margin-top: 0;">
             <h3 class="p-title">Today's Tasks:</h3>
             <button class="add-task" id="edit-today">Edit tasks</button>
-
             </div>  
+            <hr>
+            <p class="instructions">Plan ahead. Anything you add here will automatically appear in your Today list when the new day begins.</p>
+
+
               <label class="item">
 
                 <span>
@@ -654,12 +663,12 @@
 
 
             
-              <div class="side-group">
+            <div class="side-group">
             <h3 class="p-title">Tomorrow's Tasks:</h3>
             <button class="add-task" id="edit-today">Edit tasks</button>
             </div>
-                        <hr>
-                          <p class="instructions">Plan ahead. Anything you add here will automatically appear in your Today list when the new day begins.</p>
+            <hr>
+            <p class="instructions">Plan ahead. Anything you add here will automatically appear in your Today list when the new day begins.</p>
 
 
               <label class="item">
