@@ -1,6 +1,6 @@
-  // =======================================================================
-  // JS FOR HOMEPAGE, TASK MANAGEMENT PAGE AND TASK/TIME MANAGEMENT CHANGES
-  // =======================================================================
+// =======================================================================
+// JS FOR HOMEPAGE, TASK MANAGEMENT PAGE AND TASK/TIME MANAGEMENT CHANGES
+// =======================================================================
 
 
 
@@ -10,7 +10,6 @@
 
 (function() {
 
-  console.log('FILE LOADED');
 
 
     // Helper functions: select first tag s, find all of tag s (nodelist)
@@ -119,15 +118,36 @@
     const section = document.querySelector('#' + where + '-tasks');
     if (!section) return;
 
-    section.querySelector('.edit-task').textContent = editing[where] ? 'Save' : 'Edit tasks';
+    // Show save button if in editing or if the task is new (from add task)
+    const needsSave = editing[where] || getTasks(where).some(task => task.isNew);
+    section.querySelector('.edit-task').textContent = needsSave ? 'Save' : 'Edit tasks';
 
     const list = section.querySelector('.task-list');
     list.innerHTML = '';
 
     getTasks(where).forEach(task => {
-      list.appendChild(editing[where] ? editRow(task) : viewRow(task));
+      list.appendChild(editing[where] || task.isNew ? editRow(task) : viewRow(task));
     });
   }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   // A task when you're just looking at it
   function viewRow(task) {
@@ -194,18 +214,27 @@
     if (!section) return;
 
     section.querySelector('.edit-task').addEventListener('click', () => {
-      if (editing[where]) {
+      const needsSave = editing[where] || getTasks(where).some(task => task.isNew);
+
+      if (needsSave) {
         // on Save, throw away any blank tasks
+        getTasks(where).forEach(task => delete task.isNew);
         data.tasks = data.tasks.filter(t => t.where !== where || t.text.trim() !== '');
         save();
       }
-      editing[where] = !editing[where];
+      editing[where] = !needsSave;
       refresh();
     });
 
+
+
+
+
+
     section.querySelector('.add-task').addEventListener('click', () => {
       addTask('', where);
-      editing[where] = true;
+      data.tasks[data.tasks.length - 1].isNew = true; // the one just added
+      save();
       refresh();
     });
   });
