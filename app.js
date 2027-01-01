@@ -242,7 +242,7 @@
 
     const tasks = getTasks(where);
     list.replaceChildren(); // clears old items before re-rendering
-    console.log('tasks:', tasks, 'length:', tasks?.length);
+    // console.log('tasks:', tasks, 'length:', tasks?.length);
 
     // If no tasks, provide a reference to task management page
     if (tasks.length === 0) {
