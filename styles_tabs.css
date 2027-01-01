@@ -463,7 +463,7 @@
   color: var(--t-item);
 }
 
-#tasks .add-task {
+#tasks .task-button {
   background-color: transparent;
   border:none;
     color: var(--t-ink);

@@ -298,6 +298,19 @@ button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   cursor:pointer;
   color: var(--m-dark);
 }
+.empty-state {
+  display:flex;
+  gap:.9rem;
+  align-items:center;
+  background-color: rgb(from var(--bg) r g b / 0.9);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:.9rem 1rem;
+  margin:.5rem 0;
+  min-height:56px;
+  cursor:pointer;
+  color: var(--m-dark);
+}
 
 .routine input {
   /* accent-color:var(--accent);
@@ -337,8 +350,9 @@ button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   display:block;
   color: var(--ink);
   font-size:.88rem;
-  opacity: .75; 
+  opacity: .75;
 }
+
 
 /* .item.done span b{
   text-decoration:line-through;

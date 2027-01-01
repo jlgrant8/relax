@@ -23,7 +23,7 @@
       <section id="today">
         <div class="hero">
           <div class="greeting">
-            <h1>Good Evening</h1>
+            <h1 id="greeting"></h1>
             <h3 class="mute" id="date">Loading...</h3>
           </div>
 
@@ -86,16 +86,7 @@
         <br>
 
         <h2>Morning Routine:</h2>
-
-        <div id="list-morning">
-          <label class="item">
-            <input type="checkbox">
-            <span>
-              <b>Go outside for daylight</b>
-              <small>15–20 minutes within an hour of waking. Cloud still counts.</small>
-            </span>
-          </label>
-        </div>
+        <div id="list-morning"></div>
 
         <br>
         <hr>
@@ -103,65 +94,21 @@
 
 
         <h2>Today's Tasks:</h2>
-
-        <div id="list-today">
-          <label class="item">
-            <input type="checkbox">
-            <span>
-              <b>Dim the lights and screens</b>
-              <small>Warm light only after sunset.</small>
-            </span>
-          </label>
-
-          <label class="item">
-            <input type="checkbox">
-            <span>
-              <b>Warm bath or shower</b>
-              <small>1–2 hours before bed.</small>
-            </span>
-          </label>
-        </div>
+        <div id="list-today"></div>
 
         <br>
         <hr>
         <br>
 
-
         <h2>Evening Routine:</h2>
-        
-        <div id="list-evening">
-          <label class="item">
-            <input type="checkbox">
-            <span>
-              <b>Dim the lights and screens</b>
-              <small>Warm light only after sunset.</small>
-            </span>
-          </label>
-
-          <label class="item">
-            <input type="checkbox">
-            <span>
-              <b>Warm bath or shower</b>
-              <small>1–2 hours before bed.</small>
-            </span>
-          </label>
-        </div>
+        <div id="list-evening"></div>
         <br>
       </section>
 
 
 
 
-
-
-
-
-
-
-
-
-
-
+      <!-- DAILY DISCOVERY SECTION-->
       <section id="daily-discovery" aria-labelledby="dd-heading" hidden>
         <div class="dd-hero">
           <svg viewBox="0 0 360 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -312,7 +259,7 @@
 
 
 
-
+      <!-- BREATHE / RELAX SECTION-->
       <section class="page" id="breathe" aria-labelledby="p-heading"  hidden >
         <div class="p-hero">
           <svg viewBox="0 0 360 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -480,11 +427,7 @@
       </section>
 
 
-
-
-
-
-
+      <!-- TASK MANAGEMENT SECTION-->
       <section class="page" id="tasks" aria-labelledby="p-heading" hidden>
         <div class="p-hero">
           <svg viewBox="0 0 360 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -526,7 +469,7 @@
                 <use href="#rx-petal" transform="scale(1.08)"            fill="#B6C4D1"/>
               </g>
             </g>
-</template>
+            </template>
             <!-- Stratigraphy -->
             <path d="M0 176 C50 150 100 150 150 168 S260 190 360 160 V270 H0Z" fill="#C8D6C5"/>
             <path d="M0 200 C60 178 120 182 180 196 S300 214 360 190 V270 H0Z" fill="#A7BBA5"/>
@@ -555,24 +498,26 @@
             <div id="morning-tasks">
               <div class="side-group" style="margin-top: 0;">
                 <h3 class="p-title">Morning Routine:</h3>
-                <button class="add-task edit-morning">Edit tasks</button>
+                <button class="task-button edit-task">Edit tasks</button>
               </div>  
               <hr>
               <p class="instructions">Plan ahead. Anything you add here will automatically appear in your Today list when the new day begins.</p>
+              <div class="task-list"></div>
 
-              <button class="add-task add-morning">+ Add task</button>
+              <button class="task-button add-task">+ Add task</button>
             </div>
               
             <!--Evening Routine-->
             <div id="evening-tasks">
               <div class="side-group">
                 <h3 class="p-title">Evening Routine:</h3>
-                <button class="edit-task edit-evening">Edit tasks</button>
+                <button class="task-button edit-task">Edit tasks</button>
               </div>  
               <hr>
               <p class="instructions">Plan ahead. Anything you add here will automatically appear in your Today list when the new day begins.</p>
-                
-              <button class="add-task add-evening">+ Add task</button>
+              <div class="task-list"></div>
+
+              <button class="task-button add-task">+ Add task</button>
             </div>
           </div>
         </article>
@@ -585,38 +530,40 @@
             <div id="today-tasks">
               <div class="side-group" style="margin-top: 0;">
                 <h3 class="p-title">Today's Tasks:</h3>
-                <button class="add-task edit-today">Edit tasks</button>
+                <button class="task-button edit-task">Edit tasks</button>
               </div>  
               <hr>
               <p class="instructions">At the start of each new day, your tasks move to General tasks, where completed and unfinished tasks are kept separately.</p>
+              <div class="task-list"></div>
 
-              <button class="add-task edit-today">+ Add task</button>
+              <button class="task-button add-task">+ Add task</button>
             </div>
 
             <!--Tomorrow's Tasks-->
             <div id="tomorrow-tasks">
               <div class="side-group">
                 <h3 class="p-title">Tomorrow's Tasks:</h3>
-                <button class="add-task edit-tomorrow">Edit tasks</button>
+                <button class="task-button edit-task">Edit tasks</button>
               </div>
               <hr>
               <p class="instructions">Plan ahead. Anything you add here will automatically appear in your Today list when the new day begins.</p>
-              
-              <button class="add-task add-tomorrow">+ Add task</button>
+              <div class="task-list"></div>
+
+              <button class="task-button add-task">+ Add task</button>
             </div>
 
             <!--General Tasks-->
             <div id="general-tasks">
               <div class="side-group">
                 <h3 class="p-title">General Tasks:</h3>
-                <button class="add-task" id="edit-general">Edit tasks</button>
+                <button class="task-button edit-task">Edit tasks</button>
               </div>
               <hr>
               <p class="instructions">Completed and unfinished tasks from previous days, kept here so nothing gets lost. 
-                You can remove them or schedule them again.
-              </p>
+                You can remove them or schedule them again.</p>
+              <div class="task-list"></div>
 
-              <button class="add-task" id="add-general">+ Add task</button>
+              <button class="task-button add-task">+ Add task</button>
             </div>
           </div>
         </article>

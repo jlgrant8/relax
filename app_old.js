@@ -228,7 +228,7 @@
   
   
   
-
+  //NEXT!!!!!!!!!!!!!!!
   
   // Update scene image and today icons based on time
   const mainImage = $('#scene-image');
@@ -264,105 +264,118 @@
   
   function getRandomScene(scenes, type) {
   
-  const storageKey = `recent-${type}-scenes`;
-  const today = new Date();
-  
-  const dateKey = [
-  today.getFullYear(),
-  String(today.getMonth() + 1).padStart(2, '0'),
-  String(today.getDate()).padStart(2, '0')
-  ].join('-');
-  
-  // Retrieve previous selections
-  const history = JSON.parse(localStorage.getItem(storageKey) || '[]');
-  
-  // Reuse today's selection if one already exists
-  const todaysScene = history.find(item => item.date === dateKey);
-  
-  if (todaysScene && scenes.some(scene => scene.file === todaysScene.file)) {
-  return todaysScene;
-  }
-  
-  // Calculate the date two days ago
-  const cutoff = new Date(
-  today.getFullYear(),
-  today.getMonth(),
-  today.getDate()
-  );
-  
-  cutoff.setDate(cutoff.getDate() - 2);
-  
-  const cutoffKey = [
-  cutoff.getFullYear(),
-  String(cutoff.getMonth() + 1).padStart(2, '0'),
-  String(cutoff.getDate()).padStart(2, '0')
-  ].join('-');
-  
-  // Keep selections from the last three calendar days
-  const recentHistory = history.filter(item =>
-    item.date >= cutoffKey && item.date < dateKey
-  );
-  
-  // Exclude recently used images
-  const availableScenes = scenes.filter(scene =>
-    !recentHistory.some(item => item.file === scene.file)
-  );
-  
-  // If all images have been used, allow a repeat
-  const pool = availableScenes.length ? availableScenes : scenes;
-  
-  // Select a random scene object
-  const selectedScene = pool[
-  Math.floor(Math.random() * pool.length)
-  ];
-  
-  // Save the selected scene
-  recentHistory.push({
-  date: dateKey,
-  file: selectedScene.file,
-  name: selectedScene.name
-  });
-  
-  localStorage.setItem(storageKey, JSON.stringify(recentHistory));
-  
-  return selectedScene;
+    const storageKey = `recent-${type}-scenes`;
+    const today = new Date();
+    
+    const dateKey = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, '0'),
+    String(today.getDate()).padStart(2, '0')
+    ].join('-');
+    
+    // Retrieve previous selections
+    const history = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    
+    // Reuse today's selection if one already exists
+    const todaysScene = history.find(item => item.date === dateKey);
+    
+    if (todaysScene && scenes.some(scene => scene.file === todaysScene.file)) {
+    return todaysScene;
+    }
+    
+    // Calculate the date two days ago
+    const cutoff = new Date(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate()
+    );
+    
+    cutoff.setDate(cutoff.getDate() - 2);
+    
+    const cutoffKey = [
+    cutoff.getFullYear(),
+    String(cutoff.getMonth() + 1).padStart(2, '0'),
+    String(cutoff.getDate()).padStart(2, '0')
+    ].join('-');
+    
+    // Keep selections from the last three calendar days
+    const recentHistory = history.filter(item =>
+      item.date >= cutoffKey && item.date < dateKey
+    );
+    
+    // Exclude recently used images
+    const availableScenes = scenes.filter(scene =>
+      !recentHistory.some(item => item.file === scene.file)
+    );
+    
+    // If all images have been used, allow a repeat
+    const pool = availableScenes.length ? availableScenes : scenes;
+    
+    // Select a random scene object
+    const selectedScene = pool[
+    Math.floor(Math.random() * pool.length)
+    ];
+    
+    // Save the selected scene
+    recentHistory.push({
+    date: dateKey,
+    file: selectedScene.file,
+    name: selectedScene.name
+    });
+    
+    localStorage.setItem(storageKey, JSON.stringify(recentHistory));
+    
+    return selectedScene;
   }
   
   
   // Runs only if the time (night or day) has changed
   function updateImages() {
   
-  // Update main image -CHANGE
-  mainImage.src = getRandomScene(
-  isNight ? nightScenes : dayScenes,
-  isNight ? 'night' : 'day'
-  );
-  
-  mainImage.src = isNight ? nightImage : dayImage;
-  
-  // Select today's scene
-  const today = getRandomScene(
-  isNight ? nightScenes : dayScenes,
-  isNight ? 'night' : 'day'
-  );
-  
-  // Update main image
-  mainImage.src = today.file;
-  
-  // Update scene name
-  $('#scene-name').textContent = today.name;
-  
-  // Update Today icon
-  const todayIcon = $('[data-tab="today"] .nav-icon');
-  const isActive = todayIcon.closest('button')
-  .getAttribute('aria-selected') === 'true';
-  
-  todayIcon.src = isNight
-  ? (isActive ? todayIcon.dataset.nightActive : todayIcon.dataset.nightInactive)
-  : (isActive ? todayIcon.dataset.dayActive : todayIcon.dataset.dayInactive);
-  
+    // Update main image -CHANGE
+    mainImage.src = getRandomScene(
+      isNight ? nightScenes : dayScenes,
+      isNight ? 'night' : 'day'
+    );
+    
+    mainImage.src = isNight ? nightImage : dayImage;
+    
+    // Select today's scene
+    const today = getRandomScene(
+      isNight ? nightScenes : dayScenes,
+      isNight ? 'night' : 'day'
+    );
+    
+    // Update main image
+    mainImage.src = today.file;
+    
+    // Update scene name
+    $('#scene-name').textContent = today.name;
+    
+    // Update Today icon
+    const todayIcon = $('[data-tab="today"] .nav-icon');
+    const isActive = todayIcon.closest('button')
+    .getAttribute('aria-selected') === 'true';
+    
+    todayIcon.src = isNight
+    ? (isActive ? todayIcon.dataset.nightActive : todayIcon.dataset.nightInactive)
+    : (isActive ? todayIcon.dataset.dayActive : todayIcon.dataset.dayInactive);
   }
   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   function updateNavIcons() {
   
   $$('nav button').forEach((button) => {
