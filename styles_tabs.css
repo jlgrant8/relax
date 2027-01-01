@@ -485,7 +485,15 @@
 }
 
 
-
+.editing [contenteditable="true"] {
+  display: block;
+  min-width: 10rem;
+  border-bottom: 1px dashed currentColor;
+}
+.editing [contenteditable="true"]:empty::before {
+  content: attr(data-placeholder);
+  opacity: 0.5;
+}
 
 
 

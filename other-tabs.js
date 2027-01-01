@@ -444,7 +444,7 @@
 
 
 (function () {
-  const HISTORY_URL = "history.json";   // path to your file
+  const HISTORY_URL = "history.json";
 
   const $ = id => document.getElementById(id);
 
